@@ -693,6 +693,27 @@ html {
     border-radius: 12px;
   }
 
+  /* Fix #1 number clipping: widen wrap to fit the larger bold font */
+  .media-ranking-number-wrap {
+    width: 36px;
+  }
+
+  .media-ranking-number {
+    width: 36px;
+    font-size: 18px;
+  }
+
+  /* Use solid accent instead of gradient on mobile — background-clip:text
+     can fail inside <button> on some mobile browsers (iOS Safari) */
+  .media-ranking-list li:first-child .media-ranking-number {
+    font-size: 22px;
+    background: none;
+    -webkit-background-clip: unset;
+    background-clip: unset;
+    -webkit-text-fill-color: unset;
+    color: var(--accent);
+  }
+
   .media-ranking-info {
     gap: 3px;
   }
