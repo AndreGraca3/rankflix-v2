@@ -275,38 +275,17 @@ export function DashboardPage() {
                 </div>
               </Link>
 
-              {/* Mobile-only 3-dots menu (replaces hover overlay buttons) */}
+              {/* Mobile-only 3-dots trigger (opens bottom action sheet) */}
               {isGroupOwner(g) && (
                 <div className="group-card-menu-wrap" onClick={(e) => e.stopPropagation()}>
                   <button
                     type="button"
                     className="group-card-menu-trigger"
                     aria-label="Group actions"
-                    onClick={() => setCardMenu(cardMenu === g.id ? null : g.id)}
+                    onClick={(e) => { e.preventDefault(); setCardMenu(g.id); }}
                   >
                     <MoreHorizontal size={15} />
                   </button>
-                  {cardMenu === g.id && (
-                    <>
-                      <div className="media-row-menu-backdrop" onClick={() => setCardMenu(null)} />
-                      <div className="group-card-menu-dropdown">
-                        <button
-                          type="button"
-                          className="media-row-menu-item"
-                          onClick={() => { setEditingId(g.id); setCardMenu(null); }}
-                        >
-                          <Pencil size={13} /> Edit
-                        </button>
-                        <button
-                          type="button"
-                          className="media-row-menu-item media-row-menu-item-danger"
-                          onClick={() => { setDeletingId(g.id); setCardMenu(null); }}
-                        >
-                          <Trash2 size={13} /> Delete
-                        </button>
-                      </div>
-                    </>
-                  )}
                 </div>
               )}
             </div>
@@ -364,6 +343,28 @@ export function DashboardPage() {
           </Modal>
         )}
       </main>
+
+      {/* Mobile bottom action sheet for group card 3-dots menu */}
+      {cardMenu !== null && (() => {
+        const menuGroup = groups.find((g) => g.id === cardMenu);
+        if (!menuGroup) return null;
+        return (
+          <>
+            <div className="action-sheet-backdrop" onClick={() => setCardMenu(null)} />
+            <div className="action-sheet">
+              <div className="action-sheet-handle" />
+              <p className="action-sheet-title">{menuGroup.name}</p>
+              <button type="button" className="action-sheet-item" onClick={() => { setEditingId(cardMenu); setCardMenu(null); }}>
+                <Pencil size={16} /> Edit
+              </button>
+              <button type="button" className="action-sheet-item action-sheet-item-danger" onClick={() => { setDeletingId(cardMenu); setCardMenu(null); }}>
+                <Trash2 size={16} /> Delete
+              </button>
+            </div>
+          </>
+        );
+      })()}
+
       {error && <Toast variant="error" title={error} duration={7000} onClose={() => setError(null)} />}
       {successToast && (
         <Toast variant="success" title={successToast} duration={4000} onClose={() => setSuccessToast(null)} style={{ top: 24 + (error ? 86 : 0) }} />

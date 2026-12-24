@@ -194,7 +194,7 @@ button.danger,
 .media-row-menu-trigger,
 .media-row-menu-item,
 .group-card-menu-trigger,
-.group-card-menu-dropdown button,
+.action-sheet-item,
 .crop-modal .crop-zoom-label input[type="range"] {
   background: unset;
   box-shadow: none;
@@ -890,18 +890,79 @@ html {
     -webkit-backdrop-filter: blur(4px);
   }
 
-  .group-card-menu-dropdown {
-    position: absolute;
-    right: 0;
-    top: calc(100% + 4px);
-    min-width: 136px;
-    background: var(--surface-hover);
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 12px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.04);
-    overflow: hidden;
-    z-index: 11;
-  }
+}
+
+/* Mobile bottom action sheet */
+.action-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  z-index: 50;
+}
+
+.action-sheet {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 51;
+  background: var(--surface-hover);
+  border-radius: 20px 20px 0 0;
+  padding-bottom: max(env(safe-area-inset-bottom), 20px);
+  box-shadow: 0 -4px 32px rgba(0,0,0,0.45);
+  border-top: 1px solid rgba(255,255,255,0.07);
+  animation: action-sheet-slide-up 0.22s cubic-bezier(0.2, 0.9, 0.4, 1) both;
+}
+
+@keyframes action-sheet-slide-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.action-sheet-handle {
+  width: 36px;
+  height: 4px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 2px;
+  margin: 10px auto 14px;
+}
+
+.action-sheet-title {
+  margin: 0 0 6px;
+  padding: 0 20px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-dim);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.action-sheet-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 20px;
+  font-size: 16px;
+  font-weight: 500;
+  text-align: left;
+  color: var(--text);
+  background: none;
+  border: none;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  cursor: pointer;
+}
+
+.action-sheet-item:last-child {
+  border-bottom: none;
+}
+
+.action-sheet-item-danger {
+  color: #e5484d;
 }
 
 /* ── Lucide icon utilities ──────────────────────────────────────── */
