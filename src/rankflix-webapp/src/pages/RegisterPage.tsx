@@ -50,7 +50,6 @@ export function RegisterPage() {
                 </button>
               )}
             />
-            <span className="muted" style={{ fontSize: 12 }}>Optional</span>
           </div>
           <label>
             Username
