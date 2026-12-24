@@ -74,7 +74,7 @@ export function LoginPage() {
                 </button>
                 <h2>Forgot password?</h2>
                 <p className="muted">
-                  Ask a group admin to reset your password for you — self-service reset isn't available yet.
+                  Ask a system admin to reset your password for you — self-service reset isn't available yet.
                 </p>
               </>
             )}
