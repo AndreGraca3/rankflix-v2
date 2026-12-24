@@ -193,6 +193,8 @@ button.danger,
 .suggestion-remove-btn,
 .media-row-menu-trigger,
 .media-row-menu-item,
+.group-card-menu-trigger,
+.group-card-menu-dropdown button,
 .crop-modal .crop-zoom-label input[type="range"] {
   background: unset;
   box-shadow: none;
@@ -852,14 +854,53 @@ html {
   }
 }
 
-/* Touch devices: always-visible overlay buttons */
+/* Touch devices: replace hover overlay buttons with a 3-dots menu */
+.group-card-menu-wrap {
+  display: none;
+}
+
 @media (hover: none), (pointer: coarse) {
-  /* Ensure tap targets are at least 44×44 */
+  /* Hide the hover-only overlay buttons — the 3-dots menu replaces them */
   .group-edit-btn,
   .group-delete-overlay-btn {
-    width: 36px;
-    height: 36px;
-    font-size: 15px;
+    display: none !important;
+  }
+
+  /* Show the 3-dots trigger */
+  .group-card-menu-wrap {
+    display: block;
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    z-index: 4;
+  }
+
+  .group-card-menu-trigger {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text);
+    background: rgba(11,11,13,0.72);
+    border: 1px solid rgba(255,255,255,0.12);
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+
+  .group-card-menu-dropdown {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 4px);
+    min-width: 136px;
+    background: var(--surface-hover);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.04);
+    overflow: hidden;
+    z-index: 11;
   }
 }
 

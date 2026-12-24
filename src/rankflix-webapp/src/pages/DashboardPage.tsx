@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { X, Pencil, Trash2, Crown, Globe, Clapperboard, FileSpreadsheet } from "lucide-react";
+import { X, Pencil, Trash2, Crown, Globe, Clapperboard, FileSpreadsheet, MoreHorizontal } from "lucide-react";
 import { api } from "../api/client";
 import type { Group } from "../api/types";
 import { NavBar } from "../components/NavBar";
@@ -28,6 +28,7 @@ export function DashboardPage() {
   const [showCreateForm, setShowCreateForm] = useState(false);
   const [editingId, setEditingId] = useState<number | null>(null);
   const [deletingId, setDeletingId] = useState<number | null>(null);
+  const [cardMenu, setCardMenu] = useState<number | null>(null);
   const [viewFilter, setViewFilter] = useState<"all" | "owner" | "system">("all");
 
   const load = (filter: "all" | "owner" | "system") => {
@@ -235,7 +236,7 @@ export function DashboardPage() {
         )}
         <div className="group-grid">
           {!loading && visibleGroups.map((g) => (
-            <div className="group-card" key={g.id}>
+            <div className="group-card" key={g.id} style={{ position: "relative" }}>
               <Link to={`/groups/${g.id}`} className="group-card-link">
                 <div className="group-poster-wrap">
                   <GroupPoster imageUrl={g.imageUrl} name={g.name} />
@@ -273,6 +274,41 @@ export function DashboardPage() {
                   <span className="muted">{g.members.length + g.pendingMembers.length} members</span>
                 </div>
               </Link>
+
+              {/* Mobile-only 3-dots menu (replaces hover overlay buttons) */}
+              {isGroupOwner(g) && (
+                <div className="group-card-menu-wrap" onClick={(e) => e.stopPropagation()}>
+                  <button
+                    type="button"
+                    className="group-card-menu-trigger"
+                    aria-label="Group actions"
+                    onClick={() => setCardMenu(cardMenu === g.id ? null : g.id)}
+                  >
+                    <MoreHorizontal size={15} />
+                  </button>
+                  {cardMenu === g.id && (
+                    <>
+                      <div className="media-row-menu-backdrop" onClick={() => setCardMenu(null)} />
+                      <div className="group-card-menu-dropdown">
+                        <button
+                          type="button"
+                          className="media-row-menu-item"
+                          onClick={() => { setEditingId(g.id); setCardMenu(null); }}
+                        >
+                          <Pencil size={13} /> Edit
+                        </button>
+                        <button
+                          type="button"
+                          className="media-row-menu-item media-row-menu-item-danger"
+                          onClick={() => { setDeletingId(g.id); setCardMenu(null); }}
+                        >
+                          <Trash2 size={13} /> Delete
+                        </button>
+                      </div>
+                    </>
+                  )}
+                </div>
+              )}
             </div>
           ))}
         </div>
