@@ -10,12 +10,7 @@ namespace Rankflix.Migrations
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.AddColumn<bool>(
-                name: "spins_disabled_for_members",
-                table: "rank_group",
-                type: "boolean",
-                nullable: false,
-                defaultValue: false);
+            migrationBuilder.Sql("ALTER TABLE rank_group ADD COLUMN IF NOT EXISTS spins_disabled_for_members boolean NOT NULL DEFAULT false;");
         }
 
         /// <inheritdoc />

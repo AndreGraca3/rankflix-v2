@@ -11,17 +11,8 @@ namespace Rankflix.Migrations
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.AddColumn<Guid>(
-                name: "replaced_by_value",
-                table: "refresh_token",
-                type: "uuid",
-                nullable: true);
-
-            migrationBuilder.AddColumn<DateTime>(
-                name: "used_at",
-                table: "refresh_token",
-                type: "timestamp with time zone",
-                nullable: true);
+            migrationBuilder.Sql("ALTER TABLE refresh_token ADD COLUMN IF NOT EXISTS replaced_by_value uuid;");
+            migrationBuilder.Sql("ALTER TABLE refresh_token ADD COLUMN IF NOT EXISTS used_at timestamp with time zone;");
         }
 
         /// <inheritdoc />

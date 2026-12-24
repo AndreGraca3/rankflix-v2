@@ -10,17 +10,8 @@ namespace Rankflix.Migrations
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.AddColumn<string>(
-                name: "display_name",
-                table: "user",
-                type: "character varying(60)",
-                maxLength: 60,
-                nullable: false,
-                defaultValue: "");
-
-            // Existing accounts had no display name yet - default it to their username so nothing
-            // shows up blank until they choose to change it.
-            migrationBuilder.Sql("UPDATE \"user\" SET display_name = username;");
+            migrationBuilder.Sql(@"ALTER TABLE ""user"" ADD COLUMN IF NOT EXISTS display_name character varying(60) NOT NULL DEFAULT '';");
+            migrationBuilder.Sql(@"UPDATE ""user"" SET display_name = username WHERE display_name = '';");
         }
 
         /// <inheritdoc />

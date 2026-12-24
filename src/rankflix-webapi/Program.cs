@@ -95,38 +95,6 @@ var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
     var dbContext = scope.ServiceProvider.GetRequiredService<RankflixDbContext>();
-
-    // If the DB was provisioned from an older manual script (before EF migrations were
-    // introduced), the user table may exist but be missing columns like password_hash.
-    // Detect this by checking for that column; if absent, drop all application tables
-    // so that the subsequent Migrate() call can recreate the full schema cleanly.
-    // All tables are empty on a fresh deployment so no data is lost.
-    var conn = dbContext.Database.GetDbConnection();
-    await conn.OpenAsync();
-    using (var cmd = conn.CreateCommand())
-    {
-        cmd.CommandText = @"
-            SELECT COUNT(*)::int FROM information_schema.columns
-            WHERE table_schema = 'public' AND table_name = 'user' AND column_name = 'password_hash'";
-        var count = (long)(await cmd.ExecuteScalarAsync() ?? 0L);
-        if (count == 0)
-        {
-            cmd.CommandText = @"
-                DROP TABLE IF EXISTS review CASCADE;
-                DROP TABLE IF EXISTS rank_group_watch_status CASCADE;
-                DROP TABLE IF EXISTS rank_group_suggestion CASCADE;
-                DROP TABLE IF EXISTS pending_group_member CASCADE;
-                DROP TABLE IF EXISTS rank_group_media CASCADE;
-                DROP TABLE IF EXISTS rank_group_member CASCADE;
-                DROP TABLE IF EXISTS rank_group CASCADE;
-                DROP TABLE IF EXISTS refresh_token CASCADE;
-                DROP TABLE IF EXISTS media CASCADE;
-                DROP TABLE IF EXISTS ""user"" CASCADE;
-                DROP TABLE IF EXISTS ""__EFMigrationsHistory"";";
-            await cmd.ExecuteNonQueryAsync();
-        }
-    }
-
     dbContext.Database.Migrate();
 }
 

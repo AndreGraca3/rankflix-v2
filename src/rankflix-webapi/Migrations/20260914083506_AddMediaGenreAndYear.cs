@@ -10,17 +10,8 @@ namespace Rankflix.Migrations
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.AddColumn<string>(
-                name: "genre",
-                table: "media",
-                type: "text",
-                nullable: true);
-
-            migrationBuilder.AddColumn<int>(
-                name: "year",
-                table: "media",
-                type: "integer",
-                nullable: true);
+            migrationBuilder.Sql("ALTER TABLE media ADD COLUMN IF NOT EXISTS genre text;");
+            migrationBuilder.Sql("ALTER TABLE media ADD COLUMN IF NOT EXISTS year integer;");
         }
 
         /// <inheritdoc />
