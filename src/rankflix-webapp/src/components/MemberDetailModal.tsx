@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { X, Crown, Film, Clapperboard, Tv, CheckCircle2, Star, Clock } from "lucide-react";
 import { Avatar } from "./Avatar";
 import { useScrollLock } from "../hooks/useScrollLock";
 import { formatWatchTime } from "../utils/time";
@@ -71,7 +72,7 @@ export function MemberDetailModal({
         }}
       >
         <button className="media-modal-close" onClick={requestClose} title="Close" type="button">
-          ×
+          <X size={18} />
         </button>
 
         <div className="member-modal-header">
@@ -85,7 +86,7 @@ export function MemberDetailModal({
           <div>
             <h2>
               {name}
-              {isOwner && <span className="member-owner-badge" title="Owner">👑</span>}
+              {isOwner && <span className="member-owner-badge" title="Owner"><Crown size={13} /></span>}
               {kind === "pending" && <span className="member-pending-badge">Pending</span>}
             </h2>
             {kind === "real" && (
@@ -128,19 +129,19 @@ export function MemberDetailModal({
         <div className="member-modal-stats">
           <div className="member-modal-stat" aria-label={`Watched: ${stats ? stats.moviesWatched + stats.tvWatched : 0}`}>
             <span className="member-modal-stat-value">{stats ? stats.moviesWatched + stats.tvWatched : 0}</span>
-            <span className="member-modal-stat-label" title="Watched" aria-hidden="true">🍿</span>
+            <span className="member-modal-stat-label" title="Watched" aria-hidden="true"><Film size={18} /></span>
           </div>
           <div className="member-modal-stat" aria-label={`Movies: ${stats?.moviesWatched ?? 0}`}>
             <span className="member-modal-stat-value">{stats?.moviesWatched ?? 0}</span>
-            <span className="member-modal-stat-label" title="Movies" aria-hidden="true">🎬</span>
+            <span className="member-modal-stat-label" title="Movies" aria-hidden="true"><Clapperboard size={18} /></span>
           </div>
           <div className="member-modal-stat" aria-label={`TV shows: ${stats?.tvWatched ?? 0}`}>
             <span className="member-modal-stat-value">{stats?.tvWatched ?? 0}</span>
-            <span className="member-modal-stat-label" title="TV shows" aria-hidden="true">📺</span>
+            <span className="member-modal-stat-label" title="TV shows" aria-hidden="true"><Tv size={18} /></span>
           </div>
           <div className="member-modal-stat" aria-label={`Ratings given: ${stats?.totalRatingsGiven ?? 0}`}>
             <span className="member-modal-stat-value">{stats?.totalRatingsGiven ?? 0}</span>
-            <span className="member-modal-stat-label" title="Ratings given" aria-hidden="true">✅</span>
+            <span className="member-modal-stat-label" title="Ratings given" aria-hidden="true"><CheckCircle2 size={18} /></span>
           </div>
           <div
             className="member-modal-stat"
@@ -149,7 +150,7 @@ export function MemberDetailModal({
             <span className="member-modal-stat-value">
               {stats?.averageRatingGiven != null ? stats.averageRatingGiven.toFixed(1) : "—"}
             </span>
-            <span className="member-modal-stat-label" title="Average rating" aria-hidden="true">⭐</span>
+            <span className="member-modal-stat-label" title="Average rating" aria-hidden="true"><Star size={18} /></span>
           </div>
           <div
             className="member-modal-stat"
@@ -158,7 +159,7 @@ export function MemberDetailModal({
             <span className="member-modal-stat-value">
               {stats && stats.watchTimeMinutes > 0 ? formatWatchTime(stats.watchTimeMinutes) : "—"}
             </span>
-            <span className="member-modal-stat-label" title="Watch time" aria-hidden="true">⏱</span>
+            <span className="member-modal-stat-label" title="Watch time" aria-hidden="true"><Clock size={18} /></span>
           </div>
         </div>
       </div>

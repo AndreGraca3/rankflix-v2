@@ -1,5 +1,6 @@
 import { useCallback, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { ChevronRight, Check } from "lucide-react";
 import { useAuth } from "../auth/AuthContext";
 import { Avatar } from "./Avatar";
 import { useDropdownOutsideClick } from "./useDropdownOutsideClick";
@@ -78,21 +79,21 @@ export function UserMenu() {
             >
               <span className={`user-menu-status-dot${user.status === "online" ? " online" : " offline"}`} />
               {user.status === "online" ? "Online" : "Invisible"}
-              <span className="user-menu-status-arrow">‹</span>
+              <ChevronRight size={13} className="user-menu-status-arrow" />
             </button>
             <ul className={`user-menu-status-flyout${statusMenuOpen ? " open" : ""}`}>
               <li>
                 <button type="button" onClick={() => handleSetStatus("online")} disabled={savingStatus}>
                   <span className="user-menu-status-dot online" />
                   Online
-                  {user.status === "online" && <span className="user-menu-status-check">✓</span>}
+                  {user.status === "online" && <Check size={13} className="user-menu-status-check" />}
                 </button>
               </li>
               <li>
                 <button type="button" onClick={() => handleSetStatus("invisible")} disabled={savingStatus}>
                   <span className="user-menu-status-dot offline" />
                   Invisible
-                  {user.status === "invisible" && <span className="user-menu-status-check">✓</span>}
+                  {user.status === "invisible" && <Check size={13} className="user-menu-status-check" />}
                 </button>
               </li>
             </ul>

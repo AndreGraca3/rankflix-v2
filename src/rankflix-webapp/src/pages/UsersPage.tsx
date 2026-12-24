@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { X } from "lucide-react";
 import { api } from "../api/client";
 import type { UserListItem } from "../api/types";
 import { NavBar } from "../components/NavBar";
@@ -146,7 +147,7 @@ export function UsersPage() {
           {(requestClose) => (
             <>
               <button className="media-modal-close" onClick={requestClose} title="Close" type="button">
-                ×
+                <X size={18} />
               </button>
               <div className="user-edit-modal-header">
                 <Avatar name={editingUser.displayName} avatarUrl={editingUser.avatarUrl} size={40} />

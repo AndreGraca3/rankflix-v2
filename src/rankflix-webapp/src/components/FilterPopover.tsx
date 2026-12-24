@@ -1,9 +1,10 @@
 import { useCallback, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { ChevronDown } from "lucide-react";
 import { useDropdownOutsideClick } from "./useDropdownOutsideClick";
 
 interface FilterPopoverProps {
-  label: string;
+  label: ReactNode;
   active: boolean;
   title?: string;
   children: (close: () => void) => ReactNode;
@@ -53,7 +54,7 @@ export function FilterPopover({ label, active, title, children }: FilterPopoverP
         title={title}
       >
         <span className="filter-popover-trigger-label">{label}</span>
-        <span className="filter-popover-chevron">▾</span>
+        <ChevronDown size={13} className="filter-popover-chevron" />
       </button>
       {open &&
         createPortal(

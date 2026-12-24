@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Pencil, Star } from "lucide-react";
 import { useAuth } from "../auth/AuthContext";
 import { NavBar } from "../components/NavBar";
 import { Avatar } from "../components/Avatar";
@@ -91,7 +92,7 @@ export function ProfilePage() {
                 renderTrigger={(open) => (
                   <button type="button" className="avatar-edit-trigger" onClick={open} title="Change avatar">
                     <Avatar name={displayName || user.displayName} avatarUrl={avatarUrl} size={112} />
-                    <span className="avatar-edit-overlay">✎</span>
+                    <span className="avatar-edit-overlay"><Pencil size={16} /></span>
                   </button>
                 )}
               />
@@ -169,7 +170,7 @@ export function ProfilePage() {
                 <div>
                   <span className="muted">Your top rated</span>
                   <p className="stats-top-rated-title">
-                    {stats.topRated.title} — ★ {stats.topRated.rating.toFixed(1)}
+                    {stats.topRated.title} — <Star size={12} /> {stats.topRated.rating.toFixed(1)}
                   </p>
                 </div>
               </div>

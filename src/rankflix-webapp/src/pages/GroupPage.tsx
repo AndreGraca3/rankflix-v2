@@ -1,6 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useParams, useNavigate, useLocation } from "react-router-dom";
 import confetti from "canvas-confetti";
+import {
+  X, Pencil, Globe, Crown, Check, Shuffle, ArrowUp, Users,
+  SlidersHorizontal, Eye, ChevronDown, ChevronUp, Film, Clock, Star,
+} from "lucide-react";
 import { api } from "../api/client";
 import type { ExcelImportResult, Group, GroupMedia, GroupStats, MediaSearchResult, PagedGroupMedia, UserDirectoryItem } from "../api/types";
 import { NavBar } from "../components/NavBar";
@@ -231,7 +235,7 @@ export function GroupPage() {
     try {
       top = await fetchTrueTopFullyRated();
     } catch (err) {
-      console.error("Top-rank check failed", err);
+      // non-critical — confetti check failed, suppress to avoid leaking internals
       return false;
     }
     trueTopIdRef.current = top?.tmdbId ?? null;
@@ -999,11 +1003,11 @@ export function GroupPage() {
     groupStats && (groupStats.totalWatchTimeMinutes > 0 || groupStats.totalRatingsCount > 0) ? (
       <>
         {groupStats.totalWatchTimeMinutes > 0 && (
-          <p className="muted">⏱ {formatWatchTime(groupStats.totalWatchTimeMinutes)}</p>
+          <p className="muted"><Clock size={13} /> {formatWatchTime(groupStats.totalWatchTimeMinutes)}</p>
         )}
         {groupStats.totalRatingsCount > 0 && (
           <p className="muted">
-            ★ {groupStats.overallAverageRating?.toFixed(1)} · {groupStats.totalRatingsCount}
+            <Star size={13} /> {groupStats.overallAverageRating?.toFixed(1)} · {groupStats.totalRatingsCount}
           </p>
         )}
       </>
@@ -1039,14 +1043,14 @@ export function GroupPage() {
             <h1>{group.name}</h1>
             {isGroupOwner && (
               <button type="button" className="group-edit-btn group-header-edit-btn" title="Edit group" onClick={() => setShowEditGroup(true)}>
-                ✎
+                <Pencil size={14} />
               </button>
             )}
           </div>
           {statsSummary && <div className="group-stats-summary group-stats-summary-mobile">{statsSummary}</div>}
           <div className="row">
             <button className="excel-btn" onClick={() => navigate(`/groups/${groupId}/suggestions`)}>
-              🎲 Suggestions
+              <Shuffle size={14} /> Suggestions
             </button>
             <button className="excel-btn" onClick={exportExcel}>Export .xlsx</button>
             {isGroupOwner && (
@@ -1070,7 +1074,7 @@ export function GroupPage() {
             {(requestClose) => (
               <>
                 <button className="media-modal-close" title="Close" type="button" onClick={requestClose}>
-                  ×
+                  <X size={18} />
                 </button>
                 <GroupEditForm
                   group={group}
@@ -1099,7 +1103,7 @@ export function GroupPage() {
             {(requestClose) => (
               <>
                 <button className="media-modal-close" onClick={requestClose} title="Close" type="button">
-                  ×
+                  <X size={18} />
                 </button>
                 <p className="confirm-modal-message">
                   Delete <strong>{group.name}</strong>? This can't be undone.
@@ -1128,7 +1132,7 @@ export function GroupPage() {
             {(requestClose) => (
               <>
                 <button className="media-modal-close" title="Close" type="button" onClick={requestClose}>
-                  ×
+                  <X size={18} />
                 </button>
                 <h2>Add media</h2>
                 <div className="add-media-form">
@@ -1155,7 +1159,7 @@ export function GroupPage() {
                                 }))
                               }
                             >
-                              {checked && "✓ "}
+                              {checked && <Check size={12} />}
                               {m.displayName}
                             </button>
                           );
@@ -1176,7 +1180,7 @@ export function GroupPage() {
                                 }))
                               }
                             >
-                              {checked && "✓ "}
+                              {checked && <Check size={12} />}
                               {p.displayName || p.discordId}
                             </button>
                           );
@@ -1247,7 +1251,7 @@ export function GroupPage() {
                   />
                 </div>
 
-                {/* Actual sort-order control - distinct from the ranking-perspective (⇅) picker
+                {/* Actual sort-order control - distinct from the ranking-perspective picker
                     above, which changes *whose* ratings the list is ranked by, not *how* it's
                     ordered. Desktop-only; mirrored inside the mobile Filters popover below. */}
                 <div className="media-sort-desktop">
@@ -1274,7 +1278,7 @@ export function GroupPage() {
                       onClick={() => setMediaSearchInput("")}
                       title="Clear search"
                     >
-                      ×
+                      <X size={14} />
                     </button>
                   )}
                 </div>
@@ -1305,7 +1309,7 @@ export function GroupPage() {
                     plus a members-sidebar shortcut - hidden on desktop (see .media-filters-mobile
                     / .media-toolbar-members-btn CSS). */}
                 <div className="media-filters-mobile">
-                  <FilterPopover label="⚙" active={anyMediaFilterActive} title="Filters">
+                  <FilterPopover label={<SlidersHorizontal size={16} />} active={anyMediaFilterActive} title="Filters">
                     {(close) => (
                       <div className="media-filters-mobile-panel">
                         <div className="filter-popover-mobile-section">
@@ -1338,7 +1342,7 @@ export function GroupPage() {
                     title={membersExpanded ? "Hide members" : "Show members"}
                     onClick={() => setMembersExpanded((v) => !v)}
                   >
-                    👥
+                    <Users size={16} />
                   </button>
                 </div>
               </div>
@@ -1356,7 +1360,7 @@ export function GroupPage() {
                 {activeFilterChips.map((chip) => (
                   <button type="button" key={chip.key} className="active-filter-chip" onClick={chip.onClear} title="Remove this filter">
                     {chip.label}
-                    <span className="active-filter-chip-x" aria-hidden="true">×</span>
+                    <X size={11} className="active-filter-chip-x" aria-hidden="true" />
                   </button>
                 ))}
                 <button type="button" className="active-filters-clear-all" onClick={clearAllFilters}>
@@ -1372,7 +1376,7 @@ export function GroupPage() {
             )}
             {!mediaLoading && totalMediaInGroup === 0 && (
               <EmptyState
-                icon="🍿"
+                icon={<Film size={48} strokeWidth={1.5} />}
                 title="No media in this group"
                 subtitle="Add a movie or show above to start ranking and voting."
               />
@@ -1413,7 +1417,7 @@ export function GroupPage() {
                           <span className="media-ranking-number">#{i + 1}</span>
                           {mediaFiltersActive && originalRanks[m.tmdbId] !== undefined && originalRanks[m.tmdbId] !== i + 1 && (
                             <span className="media-ranking-original-rank" title="Overall rank (group average, unfiltered)">
-                              <span aria-hidden="true">🌐</span>
+                              <Globe size={10} aria-hidden="true" />
                               {originalRanks[m.tmdbId]}
                             </span>
                           )}
@@ -1442,7 +1446,7 @@ export function GroupPage() {
                         </div>
                         <div className="media-ranking-score-wrap">
                           <span className="media-ranking-score">
-                            {displayRating !== null ? `★ ${displayRating.toFixed(1)}` : "—"}
+                            {displayRating !== null ? <><Star size={12} />{displayRating.toFixed(1)}</> : "—"}
                           </span>
                           {rankingMemberId === "average" ? (
                             <span className="media-ranking-rated-count muted">
@@ -1450,7 +1454,7 @@ export function GroupPage() {
                             </span>
                           ) : (
                             <span className="media-ranking-original-rank" title="Group average rating">
-                              <span aria-hidden="true">🌐</span>
+                              <Globe size={10} aria-hidden="true" />
                               {m.averageRating !== null ? m.averageRating.toFixed(1) : "—"}
                             </span>
                           )}
@@ -1476,14 +1480,18 @@ export function GroupPage() {
                   }
                   title="Cycle member sort: A-Z, average rating given, most watched"
                 >
-                  {memberSortMode === "rating" ? "★ By rating" : memberSortMode === "watched" ? "👁 Most watched" : "A-Z"}
+                  {memberSortMode === "rating"
+                    ? <><Star size={12} /> By rating</>
+                    : memberSortMode === "watched"
+                      ? <><Eye size={12} /> Most watched</>
+                      : "A-Z"}
                 </button>
                 <button
                   type="button"
                   className="member-sidebar-mobile-toggle"
                   onClick={() => setMembersExpanded((v) => !v)}
                 >
-                  {membersExpanded ? "Hide ▲" : "Show ▼"}
+                  {membersExpanded ? <><ChevronUp size={13} /> Hide</> : <><ChevronDown size={13} /> Show</>}
                 </button>
               </div>
             </div>
@@ -1532,7 +1540,7 @@ export function GroupPage() {
                               setPendingRemove({ kind: "pending", discordId: m.discordId, label });
                             }}
                           >
-                            ×
+                            <X size={14} />
                           </button>
                         )}
                       </li>
@@ -1551,7 +1559,7 @@ export function GroupPage() {
                       <div className="member-sidebar-info">
                         <span className="member-sidebar-name">
                           {m.displayName}
-                          {m.isOwner && <span className="member-owner-badge" title="Owner">👑</span>}
+                          {m.isOwner && <span className="member-owner-badge" title="Owner"><Crown size={12} /></span>}
                         </span>
                         {stats && (
                           <span className="member-sidebar-stats muted">
@@ -1569,7 +1577,7 @@ export function GroupPage() {
                             setPendingRemove({ kind: "member", userId: m.userId, label: m.displayName });
                           }}
                         >
-                          ×
+                          <X size={14} />
                         </button>
                       )}
                     </li>
@@ -1628,7 +1636,7 @@ export function GroupPage() {
           {(requestClose) => (
             <>
               <button className="media-modal-close" onClick={requestClose} title="Close" type="button">
-                ×
+                <X size={18} />
               </button>
               <p className="confirm-modal-message">
                 Remove <strong>{pendingRemove.label}</strong> from this group?
@@ -1660,7 +1668,7 @@ export function GroupPage() {
         aria-hidden={!showScrollTop}
         tabIndex={showScrollTop ? 0 : -1}
       >
-        ↑
+        <ArrowUp size={18} />
       </button>
 
       {pendingImportFile && (
@@ -1715,4 +1723,3 @@ export function GroupPage() {
     </div>
   );
 }
-

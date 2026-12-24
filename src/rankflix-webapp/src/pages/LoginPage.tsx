@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
+import { X } from "lucide-react";
 import { useAuth } from "../auth/AuthContext";
 import { Modal } from "../components/Modal";
 
@@ -69,7 +70,7 @@ export function LoginPage() {
             {(requestClose) => (
               <>
                 <button className="media-modal-close" title="Close" type="button" onClick={requestClose}>
-                  ×
+                  <X size={18} />
                 </button>
                 <h2>Forgot password?</h2>
                 <p className="muted">

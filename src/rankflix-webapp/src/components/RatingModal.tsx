@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { X, Trash2 } from "lucide-react";
 import { StarRating } from "./StarRating";
 
 interface RatingModalProps {
@@ -39,7 +40,7 @@ export function RatingModal({ title, posterUrl, initialRating, initialComment, o
         }}
       >
         <button className="media-modal-close" onClick={requestClose} title="Close" type="button">
-          ×
+          <X size={18} />
         </button>
 
         {posterUrl && <img className="rating-modal-poster" src={posterUrl} alt={title} />}
@@ -66,7 +67,7 @@ export function RatingModal({ title, posterUrl, initialRating, initialComment, o
               title="Clear comment"
               onClick={() => setComment("")}
             >
-              🗑 Clear
+              <Trash2 size={13} /> Clear
             </button>
           )}
         </div>

@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { Check, Info, AlertTriangle, X } from "lucide-react";
 
 export function Toast({
   variant = "success",
@@ -34,9 +35,11 @@ export function Toast({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [duration, title]);
 
+  const Icon = variant === "success" ? Check : variant === "warning" ? Info : AlertTriangle;
+
   return (
     <div className={`toast toast-${variant}`} role="status" style={style}>
-      <div className="toast-icon">{variant === "success" ? "✓" : variant === "warning" ? "i" : "!"}</div>
+      <div className="toast-icon"><Icon size={16} strokeWidth={2.5} /></div>
       <div className="toast-body">
         <p className="toast-title">{title}</p>
         {details && details.length > 0 && (
@@ -50,7 +53,7 @@ export function Toast({
         )}
       </div>
       <button type="button" className="toast-close" onClick={onClose} aria-label="Dismiss">
-        ×
+        <X size={16} />
       </button>
     </div>
   );

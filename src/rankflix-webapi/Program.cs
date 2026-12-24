@@ -104,7 +104,32 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-app.UseHttpsRedirection();
+// On Render (and similar platforms) the app runs on HTTP internally behind an HTTPS
+// proxy — redirecting to HTTPS here would loop infinitely or break the internal URL.
+if (app.Environment.IsDevelopment())
+    app.UseHttpsRedirection();
+
+// Global exception handler: must be registered before UseCors so that any unhandled
+// exception still gets a proper JSON response with CORS headers intact (without this,
+// an unhandled exception short-circuits the pipeline before CORS headers are written,
+// and browsers see a CORS error that masks the real underlying problem).
+app.UseExceptionHandler(errorApp =>
+{
+    errorApp.Run(async context =>
+    {
+        var exceptionFeature = context.Features.Get<Microsoft.AspNetCore.Diagnostics.IExceptionHandlerFeature>();
+        var ex = exceptionFeature?.Error;
+        context.Response.StatusCode = StatusCodes.Status500InternalServerError;
+        context.Response.ContentType = "application/problem+json";
+        await context.Response.WriteAsJsonAsync(new
+        {
+            type = "https://httpstatuses.io/500",
+            title = "An unexpected error occurred",
+            status = 500,
+            detail = ex?.Message ?? "Internal server error"
+        });
+    });
+});
 
 app.UseCors(corsPolicy);
 

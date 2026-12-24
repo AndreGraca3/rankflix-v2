@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState, useCallback } from "react";
 import { createPortal } from "react-dom";
+import { SlidersHorizontal, ChevronDown } from "lucide-react";
 import type { GroupMember, PendingGroupMember } from "../api/types";
 import { useDropdownOutsideClick } from "./useDropdownOutsideClick";
 
@@ -50,9 +51,9 @@ export function RankingMemberSelect({ members, pendingMembers, value, onChange }
         onClick={() => setOpen((o) => !o)}
         title={`Ranking perspective: ${label}`}
       >
-        <span className="ranking-member-trigger-icon" aria-hidden="true">🧭</span>
+        <SlidersHorizontal size={13} className="ranking-member-trigger-icon" aria-hidden="true" />
         <span className="ranking-member-trigger-label">{label}</span>
-        <span className="ranking-member-trigger-chevron">▾</span>
+        <ChevronDown size={13} className="ranking-member-trigger-chevron" />
       </button>
       {open &&
         createPortal(

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { X, MessageCircle, Star } from "lucide-react";
 import type { GroupMedia } from "../api/types";
 import { VotingProgress } from "./VotingProgress";
 import { RatingModal } from "./RatingModal";
@@ -105,7 +106,7 @@ export function MediaDetailModal({
         }}
       >
         <button className="media-modal-close" onClick={requestClose} title="Close" type="button">
-          ×
+          <X size={18} />
         </button>
         <div className="media-modal-body">
           <div className="media-modal-poster-wrap">
@@ -153,7 +154,7 @@ export function MediaDetailModal({
                     <span className="media-modal-vote-cta-edit">Edit</span>
                   </>
                 ) : (
-                  <span>⭐ Rate this now</span>
+                  <span><Star size={14} /> Rate this now</span>
                 )}
               </button>
             )}
@@ -238,7 +239,7 @@ export function MediaDetailModal({
                         ) : null}
                         {w.comment && (
                           <span className="watcher-chip-comment" title="Has a comment">
-                            💬
+                            <MessageCircle size={12} />
                           </span>
                         )}
                         {canRemove && (
@@ -259,7 +260,7 @@ export function MediaDetailModal({
                               }
                             }}
                           >
-                            ×
+                            <X size={12} />
                           </span>
                         )}
                       </button>
@@ -341,7 +342,7 @@ export function MediaDetailModal({
           {(requestClose) => (
             <>
               <button className="media-modal-close" onClick={requestClose} title="Close" type="button">
-                ×
+                <X size={18} />
               </button>
               <p className="comment-modal-author">
                 <Avatar name={watcherModalFor.displayName} avatarUrl={watcherModalFor.avatarUrl} size={28} />
@@ -363,7 +364,7 @@ export function MediaDetailModal({
                           setWatcherModalKey(null);
                         }}
                       >
-                        ×
+                        <X size={14} />
                       </button>
                     )}
                   </p>
@@ -426,7 +427,7 @@ export function MediaDetailModal({
           {(requestClose) => (
             <>
               <button className="media-modal-close" onClick={requestClose} title="Close" type="button">
-                ×
+                <X size={18} />
               </button>
               <p className="confirm-modal-message">
                 Remove <strong>{pendingRemoveWatcher.displayName}</strong> as a watcher?
@@ -463,7 +464,7 @@ export function MediaDetailModal({
           {(requestClose) => (
             <>
               <button className="media-modal-close" onClick={requestClose} title="Close" type="button">
-                ×
+                <X size={18} />
               </button>
               <p className="confirm-modal-message">
                 Remove <strong>{pendingRemoveReview.displayName}</strong>&apos;s rating for this title?
