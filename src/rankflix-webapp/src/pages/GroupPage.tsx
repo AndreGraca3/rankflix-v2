@@ -464,6 +464,11 @@ export function GroupPage() {
     return list.sort((a, b) => nameOf(a).localeCompare(nameOf(b)));
   }, [group, memberSortMode, memberStatsByUserId, pendingStatsByDiscordId]);
 
+  const memberRankByKey = useMemo(
+    () => new Map(sortedMembers.map((m, i) => [m.key, i + 1])),
+    [sortedMembers]
+  );
+
   const mediaFilterSignature = `${votingFilter}|${mediaSearch}|${rankingMemberId}|${selectedGenres.join(",")}|${ratingFilter}|${pendingVotesOnly}|${mediaSortBy}`;
   // Now that `originalRanks` always holds the canonical group-average ranking (see
   // loadOriginalRanks), any of the narrowing filters, a non-default sort, *or* viewing a specific
@@ -1516,6 +1521,11 @@ export function GroupPage() {
                         style={rowStyle}
                         onClick={() => setMemberModal(m)}
                       >
+                        {memberSortMode !== "az" && (
+                          <span className={`member-rank-num${(memberRankByKey.get(m.key) ?? 999) <= 3 ? " member-rank-top3" : ""}`}>
+                            #{memberRankByKey.get(m.key)}
+                          </span>
+                        )}
                         <div className="avatar avatar-pending" style={{ width: 40, height: 40 }} title={`Discord id: ${m.discordId}`}>
                           {label.charAt(0).toUpperCase()}
                         </div>
@@ -1555,6 +1565,11 @@ export function GroupPage() {
                       style={rowStyle}
                       onClick={() => setMemberModal(m)}
                     >
+                      {memberSortMode !== "az" && (
+                        <span className={`member-rank-num${(memberRankByKey.get(m.key) ?? 999) <= 3 ? " member-rank-top3" : ""}`}>
+                          #{memberRankByKey.get(m.key)}
+                        </span>
+                      )}
                       <Avatar name={m.displayName} avatarUrl={m.avatarUrl} size={40} online={isOnline(m.userId)} />
                       <div className="member-sidebar-info">
                         <span className="member-sidebar-name">
