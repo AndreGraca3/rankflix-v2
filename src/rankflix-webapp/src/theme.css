@@ -189,6 +189,8 @@ button.danger,
 .avatar-btn,
 .avatar-edit-trigger,
 .toast-close,
+.suggestion-promote-btn,
+.suggestion-remove-btn,
 .crop-modal .crop-zoom-label input[type="range"] {
   background: unset;
   box-shadow: none;
@@ -946,6 +948,18 @@ svg.lucide {
     transform: translateX(3px);
     box-shadow: 0 4px 14px rgba(0,0,0,0.4), 0 0 0 1px rgba(245,166,35,0.1);
     border-color: rgba(245,166,35,0.12);
+  }
+
+  .suggestion-promote-btn:hover {
+    background: var(--success) !important;
+    border-color: var(--success) !important;
+    color: #fff !important;
+  }
+
+  .suggestion-remove-btn:hover {
+    background: #e5484d !important;
+    border-color: #e5484d !important;
+    color: #fff !important;
   }
 }
 
