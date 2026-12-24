@@ -119,7 +119,7 @@ export function UsersPage() {
                 <tr>
                   <th></th>
                   <th>Display Name</th>
-                  <th>Discord Id</th>
+                  <th>Discord ID</th>
                   <th>Role</th>
                 </tr>
               </thead>

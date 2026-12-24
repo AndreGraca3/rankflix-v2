@@ -303,14 +303,20 @@ input:focus, select:focus, textarea:focus {
 @media (hover: hover) {
   .group-card-link:hover .group-poster-wrap {
     box-shadow:
-      0 8px 28px rgba(0,0,0,0.65),
+      0 12px 36px rgba(0,0,0,0.7),
       0 2px 4px rgba(0,0,0,0.5),
-      0 0 0 1px rgba(245, 166, 35, 0.2);
+      0 0 0 1px rgba(245, 166, 35, 0.22);
   }
 }
 
 .group-card-link {
-  transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.4, 1);
+  transition: transform 0.22s cubic-bezier(0.2, 0.9, 0.4, 1);
+}
+
+@media (hover: hover) {
+  .group-card-link:hover {
+    transform: translateY(-4px) scale(1.01);
+  }
 }
 
 .group-card-name {
@@ -377,13 +383,24 @@ input:focus, select:focus, textarea:focus {
 }
 
 .media-ranking-score {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   font-size: 20px;
   font-weight: 800;
   letter-spacing: -0.03em;
+}
+
+.media-ranking-score-num {
   background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+}
+
+.media-ranking-star {
+  color: var(--accent);
+  flex-shrink: 0;
 }
 
 /* ── Member sidebar ─────────────────────────────────────────────── */
@@ -512,7 +529,17 @@ th {
 /* ── Avatar ring ────────────────────────────────────────────────── */
 .avatar-fallback {
   background: linear-gradient(135deg, var(--accent) 0%, #e8941a 100%);
-  box-shadow: 0 0 0 1px rgba(245,166,35,0.25);
+  box-shadow: 0 0 0 1.5px rgba(245,166,35,0.3);
+}
+
+img.avatar {
+  box-shadow: 0 0 0 1.5px rgba(255,255,255,0.09);
+}
+
+/* ProfilePage stats top-rated star */
+.stats-top-rated-star {
+  color: var(--accent);
+  vertical-align: middle;
 }
 
 /* ── Top progress bar ───────────────────────────────────────────── */
@@ -825,4 +852,129 @@ svg.lucide {
     text-transform: capitalize;
     color: var(--text-dim);
   }
+}
+
+/* ── Suggestions page ───────────────────────────────────────────── */
+.random-pick-section {
+  background: linear-gradient(165deg, var(--surface) 0%, color-mix(in srgb, var(--surface) 88%, #100c1a) 100%);
+  border-color: rgba(255,255,255,0.045);
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+}
+
+.random-pick-section::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 10%, rgba(255,255,255,0.07) 50%, transparent 90%);
+  pointer-events: none;
+}
+
+.suggestion-card {
+  background: linear-gradient(135deg, var(--surface) 0%, color-mix(in srgb, var(--surface) 90%, #100c1a) 100%);
+  border-color: rgba(255,255,255,0.04);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.3);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.15s ease;
+}
+
+@media (hover: hover) {
+  .suggestion-card:hover {
+    transform: translateX(3px);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.4), 0 0 0 1px rgba(245,166,35,0.1);
+    border-color: rgba(245,166,35,0.12);
+  }
+}
+
+.reel-viewport {
+  border-radius: 14px;
+  border-color: rgba(255,255,255,0.04);
+}
+
+.reel-card-winner {
+  box-shadow: 0 0 0 2px var(--accent), 0 0 24px rgba(245,166,35,0.35);
+}
+
+/* ── Error / success paragraph polish ───────────────────────────── */
+p.error {
+  background: rgba(255, 84, 97, 0.1);
+  border: 1px solid rgba(255, 84, 97, 0.25);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  margin: 4px 0;
+}
+
+p.success {
+  background: rgba(61, 220, 132, 0.1);
+  border: 1px solid rgba(61, 220, 132, 0.25);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  margin: 4px 0;
+}
+
+/* ── Disabled button state ──────────────────────────────────────── */
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ── Account card stats tile ────────────────────────────────────── */
+.stat-tile .muted {
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+/* ── Group header poster (GroupPage / SuggestionsPage) ──────────── */
+.group-header-poster {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+
+/* ── Badge outline variant ──────────────────────────────────────── */
+.badge-outline {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--text-dim);
+}
+
+/* ── Media modal vote CTA ───────────────────────────────────────── */
+.media-modal-vote-cta {
+  border: 1px solid rgba(245,166,35,0.3);
+  background: rgba(245,166,35,0.07);
+  color: var(--accent);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+@media (hover: hover) {
+  .media-modal-vote-cta:hover {
+    background: rgba(245,166,35,0.12);
+    border-color: rgba(245,166,35,0.45);
+  }
+}
+
+/* ── Watcher chip polish ─────────────────────────────────────────── */
+.watcher-chip {
+  border-radius: 20px;
+  font-size: 12.5px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+/* ── Filter active chips ─────────────────────────────────────────── */
+.active-filter-chip {
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ── Empty state icon sizing ─────────────────────────────────────── */
+.empty-state-icon {
+  margin-bottom: 2px;
 }

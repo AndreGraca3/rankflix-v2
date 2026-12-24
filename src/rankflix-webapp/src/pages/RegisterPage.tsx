@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
+import { Pencil } from "lucide-react";
 import { useAuth } from "../auth/AuthContext";
 import { Avatar } from "../components/Avatar";
 import { ImageUploadButton } from "../components/ImageUploadButton";
@@ -44,9 +45,7 @@ export function RegisterPage() {
               renderTrigger={(open) => (
                 <button type="button" className="avatar-edit-trigger" onClick={open} title="Set profile picture">
                   <Avatar name={displayName || username || "?"} avatarUrl={avatarUrl} size={72} />
-                  <span className="avatar-edit-overlay">
-                    <span style={{ fontSize: 13, fontWeight: 700 }}>Photo</span>
-                  </span>
+                  <span className="avatar-edit-overlay"><Pencil size={16} /></span>
                 </button>
               )}
             />

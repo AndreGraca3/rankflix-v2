@@ -1018,7 +1018,7 @@ export function GroupPage() {
         )}
         {groupStats.totalRatingsCount > 0 && (
           <p className="muted">
-            <Star size={13} /> {groupStats.overallAverageRating?.toFixed(1)} · {groupStats.totalRatingsCount}
+            <Star size={13} fill="currentColor" strokeWidth={0} /> {groupStats.overallAverageRating?.toFixed(1)} · {groupStats.totalRatingsCount}
           </p>
         )}
       </>
@@ -1457,7 +1457,7 @@ export function GroupPage() {
                         </div>
                         <div className="media-ranking-score-wrap">
                           <span className="media-ranking-score">
-                            {displayRating !== null ? <><Star size={12} />{displayRating.toFixed(1)}</> : "—"}
+                            {displayRating !== null ? <><Star size={13} className="media-ranking-star" fill="currentColor" strokeWidth={0} /><span className="media-ranking-score-num">{displayRating.toFixed(1)}</span></> : "—"}
                           </span>
                           {rankingMemberId === "average" ? (
                             <span className="media-ranking-rated-count muted">
@@ -1492,7 +1492,7 @@ export function GroupPage() {
                   title="Cycle member sort: A-Z, average rating given, most watched"
                 >
                   {memberSortMode === "rating"
-                    ? <><Star size={12} /> By rating</>
+                    ? <><Star size={12} fill="currentColor" strokeWidth={0} /> By rating</>
                     : memberSortMode === "watched"
                       ? <><Eye size={12} /> Most watched</>
                       : "A-Z"}

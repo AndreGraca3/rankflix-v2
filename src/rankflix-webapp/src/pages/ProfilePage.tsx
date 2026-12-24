@@ -170,7 +170,7 @@ export function ProfilePage() {
                 <div>
                   <span className="muted">Your top rated</span>
                   <p className="stats-top-rated-title">
-                    {stats.topRated.title} — <Star size={12} /> {stats.topRated.rating.toFixed(1)}
+                    {stats.topRated.title} — <Star size={12} fill="currentColor" strokeWidth={0} className="stats-top-rated-star" /> {stats.topRated.rating.toFixed(1)}
                   </p>
                 </div>
               </div>
