@@ -469,6 +469,12 @@ export function GroupPage() {
     [sortedMembers]
   );
 
+  const memberStatLine = (watchedCount: number, avg: number | null): string => {
+    const w = watchedCount > 0 ? `${watchedCount} watched` : null;
+    const r = avg !== null ? `★ ${avg.toFixed(1)} avg` : null;
+    return (memberSortMode === "rating" ? [r, w] : [w, r]).filter(Boolean).join(" · ");
+  };
+
   const mediaFilterSignature = `${votingFilter}|${mediaSearch}|${rankingMemberId}|${selectedGenres.join(",")}|${ratingFilter}|${pendingVotesOnly}|${mediaSortBy}`;
   // Now that `originalRanks` always holds the canonical group-average ranking (see
   // loadOriginalRanks), any of the narrowing filters, a non-default sort, *or* viewing a specific
@@ -1512,7 +1518,6 @@ export function GroupPage() {
                 {visibleMembers.map((m, mi) => {
                   const rowStyle = { animationDelay: `${Math.min(mi, 15) * 25}ms` };
                   if (m.kind === "pending") {
-                    const stats = pendingStatsByDiscordId.get(m.discordId);
                     const label = m.displayName || m.discordId;
                     return (
                       <li
@@ -1534,10 +1539,9 @@ export function GroupPage() {
                             {label}
                             <span className="member-pending-badge">Pending</span>
                           </span>
-                          {stats && (
+                          {(m.watchedCount > 0 || m.averageRatingGiven !== null) && (
                             <span className="member-sidebar-stats muted">
-                              {stats.moviesWatched + stats.tvWatched} watched
-                              {stats.averageRatingGiven !== null && ` · ★ ${stats.averageRatingGiven.toFixed(1)} avg`}
+                              {memberStatLine(m.watchedCount, m.averageRatingGiven)}
                             </span>
                           )}
                         </div>
@@ -1557,7 +1561,6 @@ export function GroupPage() {
                     );
                   }
 
-                  const stats = memberStatsByUserId.get(m.userId);
                   return (
                     <li
                       key={m.key}
@@ -1576,10 +1579,9 @@ export function GroupPage() {
                           {m.displayName}
                           {m.isOwner && <span className="member-owner-badge" title="Owner"><Crown size={12} /></span>}
                         </span>
-                        {stats && (
+                        {(m.watchedCount > 0 || m.averageRatingGiven !== null) && (
                           <span className="member-sidebar-stats muted">
-                            {stats.moviesWatched + stats.tvWatched} watched
-                            {stats.averageRatingGiven !== null && ` · ★ ${stats.averageRatingGiven.toFixed(1)} avg`}
+                            {memberStatLine(m.watchedCount, m.averageRatingGiven)}
                           </span>
                         )}
                       </div>
