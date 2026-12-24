@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { X } from "lucide-react";
+import { X, Link2, Unlink2 } from "lucide-react";
 import { api } from "../api/client";
 import type { UserListItem } from "../api/types";
 import { NavBar } from "../components/NavBar";
@@ -131,7 +131,12 @@ export function UsersPage() {
                       <Avatar name={u.displayName} avatarUrl={u.avatarUrl} size={28} online={isOnline(u.id)} />
                     </td>
                     <td>{u.displayName}</td>
-                    <td>{u.discordId || <span className="muted">—</span>}</td>
+                    <td>
+                      {u.discordId
+                        ? <span className="discord-linked"><Link2 size={11} className="discord-linked-icon" />{u.discordId}</span>
+                        : <span className="discord-unlinked muted"><Unlink2 size={11} className="discord-unlinked-icon" />Not linked</span>
+                      }
+                    </td>
                     <td>{u.role}</td>
                   </tr>
                 ))}

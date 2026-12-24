@@ -154,7 +154,7 @@ export function MediaDetailModal({
                     <span className="media-modal-vote-cta-edit">Edit</span>
                   </>
                 ) : (
-                  <span><Star size={14} /> Rate this now</span>
+                  <span><Star size={14} fill="currentColor" strokeWidth={0} /> Rate this now</span>
                 )}
               </button>
             )}

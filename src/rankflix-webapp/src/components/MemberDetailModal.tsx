@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { X, Crown, Film, Clapperboard, Tv, CheckCircle2, Star, Clock } from "lucide-react";
+import { X, Crown, Film, Clapperboard, Tv, CheckCircle2, Star, Clock, Link2, Unlink2 } from "lucide-react";
 import { Avatar } from "./Avatar";
 import { useScrollLock } from "../hooks/useScrollLock";
 import { formatWatchTime } from "../utils/time";
@@ -96,7 +96,10 @@ export function MemberDetailModal({
             )}
             {canManage && (
               <p className="muted member-modal-discord">
-                Discord ID: {discordId ?? <em>not set</em>}
+                {discordId
+                  ? <span className="discord-linked"><Link2 size={11} className="discord-linked-icon" />{discordId}</span>
+                  : <span className="discord-unlinked"><Unlink2 size={11} className="discord-unlinked-icon" />Not linked</span>
+                }
                 {discordId && (
                   <button
                     type="button"
@@ -150,7 +153,7 @@ export function MemberDetailModal({
             <span className="member-modal-stat-value">
               {stats?.averageRatingGiven != null ? stats.averageRatingGiven.toFixed(1) : "—"}
             </span>
-            <span className="member-modal-stat-label" title="Average rating" aria-hidden="true"><Star size={18} /></span>
+            <span className="member-modal-stat-label" title="Average rating" aria-hidden="true"><Star size={18} fill="currentColor" strokeWidth={0} /></span>
           </div>
           <div
             className="member-modal-stat"
