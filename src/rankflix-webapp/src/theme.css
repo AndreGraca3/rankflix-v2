@@ -666,10 +666,15 @@ html {
     border-radius: 18px 18px 0 0;
   }
 
-  /* Tighter group grid: 2 columns min on small screens */
+  /* Group grid: 4 columns on mobile so posters aren't huge */
   .group-grid {
-    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+    gap: 8px;
+  }
+
+  .group-card-name {
+    font-size: 11px;
+    line-height: 1.3;
   }
 
   /* Better navbar glass on mobile */
@@ -679,10 +684,23 @@ html {
     -webkit-backdrop-filter: blur(16px) saturate(160%);
   }
 
-  /* Bigger tap targets for ranking rows */
+  /* Media ranking rows: more breathing room */
   .media-ranking-row {
-    padding: 10px 12px;
+    padding: 12px 14px;
+    gap: 12px;
     border-radius: 12px;
+  }
+
+  .media-ranking-info {
+    gap: 3px;
+  }
+
+  .media-ranking-score-wrap {
+    gap: 1px;
+  }
+
+  .media-ranking-score {
+    gap: 3px;
   }
 
   /* Full-width buttons in auth forms */
