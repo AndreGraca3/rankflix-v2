@@ -7,7 +7,7 @@ interface AuthContextValue {
   user: UserProfile | null;
   loading: boolean;
   login: (username: string, password: string) => Promise<void>;
-  register: (username: string, password: string, displayName: string) => Promise<void>;
+  register: (username: string, password: string, displayName: string, avatarUrl?: string) => Promise<void>;
   logout: () => Promise<void>;
   refreshProfile: () => Promise<void>;
   updateProfile: (fields: { username?: string; displayName?: string; avatarUrl?: string }) => Promise<void>;
@@ -74,8 +74,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await refreshProfile();
   };
 
-  const register = async (username: string, password: string, displayName: string) => {
-    const data = await api.post<LoginResponse>("/api/auth/register", { username, password, displayName });
+  const register = async (username: string, password: string, displayName: string, avatarUrl?: string) => {
+    const data = await api.post<LoginResponse>("/api/auth/register", { username, password, displayName, avatarUrl });
     setAccessToken(data.accessToken);
     await refreshProfile();
   };

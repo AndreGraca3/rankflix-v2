@@ -691,6 +691,31 @@ svg.lucide {
   vertical-align: middle;
 }
 
+/* ── Register page — avatar upload row ─────────────────────────── */
+.register-avatar-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.register-avatar-row .avatar-edit-overlay {
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.register-avatar-row .avatar-edit-trigger:hover .avatar-edit-overlay,
+.register-avatar-row .avatar-edit-trigger:focus-visible .avatar-edit-overlay {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .register-avatar-row .avatar-edit-overlay {
+    opacity: 1;
+  }
+}
+
 /* ── Member rank badge (leaderboard sidebar) ───────────────────── */
 .member-rank-num {
   min-width: 22px;

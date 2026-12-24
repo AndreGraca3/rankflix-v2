@@ -10,7 +10,7 @@ public record LoginResult(string AccessToken, int ExpireMinutes, Guid RefreshTok
 
 public interface IAuthService
 {
-    Task<LoginResult> RegisterAsync(string username, string password, string displayName);
+    Task<LoginResult> RegisterAsync(string username, string password, string displayName, string? avatarUrl = null);
     Task<LoginResult> LoginAsync(string username, string password);
     Task<LoginResult> RefreshTokensAsync(Guid refreshToken);
     Task RevokeRefreshTokenAsync(int userId);
@@ -33,7 +33,7 @@ public class AuthService(
     // invalid/reused token and that tab would get logged out.
     private static readonly TimeSpan ReuseGracePeriod = TimeSpan.FromSeconds(30);
 
-    public async Task<LoginResult> RegisterAsync(string username, string password, string displayName)
+    public async Task<LoginResult> RegisterAsync(string username, string password, string displayName, string? avatarUrl = null)
     {
         username = UsernameValidator.ValidateAndTrim(username);
 
@@ -51,6 +51,7 @@ public class AuthService(
             Username = username,
             DisplayName = resolvedDisplayName,
             PasswordHash = BCrypt.Net.BCrypt.HashPassword(password),
+            AvatarUrl = avatarUrl,
             Role = isFirstUser ? "admin" : "member",
             CreatedAt = DateTime.UtcNow
         });

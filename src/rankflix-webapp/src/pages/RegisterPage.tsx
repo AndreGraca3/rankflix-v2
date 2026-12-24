@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
+import { Avatar } from "../components/Avatar";
+import { ImageUploadButton } from "../components/ImageUploadButton";
 
 export function RegisterPage() {
   const { register } = useAuth();
@@ -8,6 +10,7 @@ export function RegisterPage() {
   const [username, setUsername] = useState("");
   const [displayName, setDisplayName] = useState("");
   const [password, setPassword] = useState("");
+  const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
@@ -16,7 +19,7 @@ export function RegisterPage() {
     setError(null);
     setSubmitting(true);
     try {
-      await register(username, password, displayName);
+      await register(username, password, displayName, avatarUrl ?? undefined);
       navigate("/");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Registration failed");
@@ -33,6 +36,22 @@ export function RegisterPage() {
           <h1>Create account</h1>
         </div>
         <form onSubmit={handleSubmit}>
+          <div className="register-avatar-row">
+            <ImageUploadButton
+              onImage={setAvatarUrl}
+              aspect={1}
+              round
+              renderTrigger={(open) => (
+                <button type="button" className="avatar-edit-trigger" onClick={open} title="Set profile picture">
+                  <Avatar name={displayName || username || "?"} avatarUrl={avatarUrl} size={72} />
+                  <span className="avatar-edit-overlay">
+                    <span style={{ fontSize: 13, fontWeight: 700 }}>Photo</span>
+                  </span>
+                </button>
+              )}
+            />
+            <span className="muted" style={{ fontSize: 12 }}>Optional</span>
+          </div>
           <label>
             Username
             <input

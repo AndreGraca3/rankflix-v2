@@ -9,4 +9,6 @@ public class RegisterRequest
     // Public friendly name shown everywhere in the UI instead of Username, which stays
     // private (login-only) from here on.
     public required string DisplayName { get; set; }
+
+    public string? AvatarUrl { get; set; }
 }
