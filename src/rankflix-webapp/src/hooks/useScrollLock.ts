@@ -24,11 +24,17 @@ export function useScrollLock() {
     return () => {
       lockCount--;
       if (lockCount === 0) {
+        // Force instant scroll-position restore — scroll-behavior:smooth (set globally in
+        // theme.css) would otherwise animate from 0→savedScrollY, causing a visible jump.
+        document.documentElement.style.scrollBehavior = "auto";
         document.body.style.position = "";
         document.body.style.top = "";
         document.body.style.left = "";
         document.body.style.right = "";
         window.scrollTo(0, savedScrollY);
+        requestAnimationFrame(() => {
+          document.documentElement.style.scrollBehavior = "";
+        });
       }
     };
   }, []);
