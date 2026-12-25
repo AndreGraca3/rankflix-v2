@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { X, Crown, Link2, Unlink2 } from "lucide-react";
+import { Link } from "react-router-dom";
+import { X, Crown, Link2, Unlink2, ExternalLink } from "lucide-react";
 import { Avatar } from "./Avatar";
 import { useScrollLock } from "../hooks/useScrollLock";
 import { formatWatchTime } from "../utils/time";
@@ -21,6 +22,7 @@ interface MemberDetailModalProps {
   discordId: string | null;
   canManage: boolean;
   userId?: number;
+  username?: string;
   isSelf?: boolean;
   stats: MemberModalStats | undefined;
   onClose: () => void;
@@ -36,6 +38,7 @@ export function MemberDetailModal({
   discordId,
   canManage,
   userId,
+  username,
   isSelf,
   stats,
   onClose,
@@ -89,6 +92,11 @@ export function MemberDetailModal({
               {isOwner && <span className="member-owner-badge" title="Owner"><Crown size={13} /></span>}
               {kind === "pending" && <span className="member-pending-badge">Pending</span>}
             </h2>
+            {username && (
+              <Link to={`/u/${username}`} className="member-modal-profile-link muted" title="View public profile">
+                <ExternalLink size={12} /> @{username}
+              </Link>
+            )}
             {canManage && (
               <p className="muted member-modal-discord">
                 {discordId

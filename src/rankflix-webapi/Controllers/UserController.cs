@@ -335,6 +335,10 @@ public class UserController(IUserRepository userRepository, RankflixDbContext db
             if (nextMember is not null) nextMember.IsOwner = true;
         }
 
+        // GroupInvites.CreatedBy is Restrict (not Cascade) — delete them explicitly.
+        var invites = await db.GroupInvites.Where(i => i.CreatedBy == userId).ToListAsync();
+        db.GroupInvites.RemoveRange(invites);
+
         // Reviews, watch statuses, group memberships and refresh tokens all cascade-delete via FK.
         db.Users.Remove(user);
         await db.SaveChangesAsync();

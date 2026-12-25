@@ -29,6 +29,7 @@ export interface UserDirectoryItem {
 
 export interface GroupMember {
   userId: number;
+  username?: string;
   displayName: string;
   avatarUrl: string | null;
   discordId: string | null;

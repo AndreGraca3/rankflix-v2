@@ -1453,6 +1453,22 @@ button:disabled {
   border-radius: 10px;
 }
 
+/* ── Member modal profile link ──────────────────────────────────── */
+.member-modal-profile-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  text-decoration: none;
+  color: var(--text-dim);
+  margin-top: 2px;
+  transition: color 0.15s;
+}
+
+.member-modal-profile-link:hover {
+  color: var(--accent);
+}
+
 /* ── Members toolbar icon — always visible ──────────────────────── */
 .media-toolbar-members-btn {
   color: var(--text) !important;

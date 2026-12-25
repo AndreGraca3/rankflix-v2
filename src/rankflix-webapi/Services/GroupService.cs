@@ -244,8 +244,8 @@ public class GroupService(RankflixDbContext db, ISseService sse) : IGroupService
             where m.GroupId == groupId
             select new MemberResponse
             {
-                UserId = u.Id, DisplayName = u.DisplayName, AvatarUrl = u.AvatarUrl, DiscordId = u.DiscordId,
-                IsOwner = m.IsOwner
+                UserId = u.Id, Username = u.Username, DisplayName = u.DisplayName, AvatarUrl = u.AvatarUrl,
+                DiscordId = u.DiscordId, IsOwner = m.IsOwner
             }
         ).ToListAsync();
 

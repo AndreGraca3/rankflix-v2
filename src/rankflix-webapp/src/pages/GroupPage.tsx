@@ -421,7 +421,7 @@ export function GroupPage() {
   }, [groupStats]);
 
   type SidebarMember =
-    | { kind: "real"; key: string; userId: number; displayName: string; avatarUrl: string | null; discordId: string | null; isOwner: boolean; averageRatingGiven: number | null; watchedCount: number }
+    | { kind: "real"; key: string; userId: number; username?: string; displayName: string; avatarUrl: string | null; discordId: string | null; isOwner: boolean; averageRatingGiven: number | null; watchedCount: number }
     | { kind: "pending"; key: string; discordId: string; displayName: string | null; averageRatingGiven: number | null; watchedCount: number };
 
   const sortedMembers = useMemo((): SidebarMember[] => {
@@ -432,6 +432,7 @@ export function GroupPage() {
         kind: "real",
         key: `u${m.userId}`,
         userId: m.userId,
+        username: m.username,
         displayName: m.displayName,
         avatarUrl: m.avatarUrl,
         discordId: m.discordId,
@@ -1695,6 +1696,7 @@ export function GroupPage() {
           discordId={memberModal.kind === "real" ? memberModal.discordId : memberModal.discordId}
           canManage={isGroupOwner}
           userId={memberModal.kind === "real" ? memberModal.userId : undefined}
+          username={memberModal.kind === "real" ? memberModal.username : undefined}
           isSelf={memberModal.kind === "real" && memberModal.userId === user?.id}
           stats={
             memberModal.kind === "real"
