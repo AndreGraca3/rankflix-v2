@@ -239,7 +239,7 @@ export function MediaDetailModal({
                         ) : null}
                         {w.comment && (
                           <span className="watcher-chip-comment" title="Has a comment">
-                            <MessageCircle size={12} />
+                            <MessageCircle size={12} fill="currentColor" strokeWidth={0} />
                           </span>
                         )}
                         {canRemove && (
