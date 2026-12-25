@@ -58,18 +58,24 @@ export function RatingModal({ title, posterUrl, initialRating, initialComment, o
             placeholder="Add a comment (optional)"
             value={comment}
             onChange={(e) => setComment(e.target.value)}
+            maxLength={500}
             rows={4}
           />
-          {comment.length > 0 && (
-            <button
-              type="button"
-              className="rating-modal-comment-clear"
-              title="Clear comment"
-              onClick={() => setComment("")}
-            >
-              <Trash2 size={13} /> Clear
-            </button>
-          )}
+          <div className="rating-modal-comment-footer">
+            <span className={`rating-modal-comment-count${comment.length >= 450 ? " near-limit" : ""}`}>
+              {comment.length}/500
+            </span>
+            {comment.length > 0 && (
+              <button
+                type="button"
+                className="rating-modal-comment-clear"
+                title="Clear comment"
+                onClick={() => setComment("")}
+              >
+                <Trash2 size={13} /> Clear
+              </button>
+            )}
+          </div>
         </div>
 
         <div className="row rating-modal-actions">
