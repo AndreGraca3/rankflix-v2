@@ -192,6 +192,8 @@ button.danger,
 .suggestion-promote-btn,
 .suggestion-remove-btn,
 .group-card-menu-trigger,
+.group-action-btn,
+.group-more-item,
 .action-sheet-item,
 .crop-modal .crop-zoom-label input[type="range"] {
   background: unset;
@@ -1264,5 +1266,199 @@ button:disabled {
 
   .watcher-chip.is-me:hover {
     border-color: rgba(245,166,35,0.45);
+  }
+}
+
+/* ── Group header compact toolbar ───────────────────────────────── */
+.group-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.group-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface) !important;
+  box-shadow: none !important;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .group-action-btn:hover {
+    background: var(--surface-hover) !important;
+    border-color: rgba(255,255,255,0.1);
+  }
+}
+
+.group-action-invite {
+  color: var(--accent) !important;
+  border-color: rgba(245, 166, 35, 0.3) !important;
+}
+
+@media (hover: hover) {
+  .group-action-invite:hover {
+    background: rgba(245, 166, 35, 0.07) !important;
+    border-color: rgba(245, 166, 35, 0.5) !important;
+  }
+}
+
+.group-action-more-btn {
+  padding: 7px 9px;
+}
+
+/* responsive: hide labels on small screens */
+@media (max-width: 540px) {
+  .group-action-btn span {
+    display: none;
+  }
+  .group-action-btn {
+    padding: 7px 10px;
+  }
+  .group-action-more-btn {
+    padding: 7px 8px;
+  }
+}
+
+.group-action-more-wrap {
+  position: relative;
+}
+
+.group-more-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+}
+
+.group-more-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 170px;
+  background: var(--surface);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 13px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.5), 0 24px 48px rgba(0,0,0,0.4);
+  padding: 4px;
+  z-index: 11;
+  animation: dropdown-appear 0.14s ease both;
+}
+
+@keyframes dropdown-appear {
+  from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0)   scale(1); }
+}
+
+.group-more-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 9px;
+  color: var(--text) !important;
+  font-size: 13.5px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  background: none !important;
+  box-shadow: none !important;
+  border: none;
+  transition: background 0.12s ease;
+}
+
+@media (hover: hover) {
+  .group-more-item:hover {
+    background: var(--surface-hover) !important;
+  }
+}
+
+/* ── Member sidebar — refined rows ──────────────────────────────── */
+.member-sidebar-header {
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.045);
+  margin-bottom: 2px;
+}
+
+.member-sidebar-header h2 {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.member-sidebar-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-h);
+}
+
+.member-sidebar-stats {
+  font-size: 11.5px;
+  letter-spacing: -0.005em;
+}
+
+.member-owner-badge {
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+}
+
+.member-pending-badge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 5px;
+  padding: 1px 5px;
+  margin-left: 4px;
+}
+
+.member-rank-num {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-dim);
+  min-width: 26px;
+}
+
+.member-rank-top3 {
+  color: var(--accent);
+}
+
+.member-sidebar-row {
+  gap: 10px;
+  padding: 8px 12px;
+  margin: 1px 4px;
+  border-radius: 10px;
+}
+
+/* ── InvitePage polish ───────────────────────────────────────────── */
+.btn-primary {
+  background: linear-gradient(145deg, var(--accent) 0%, #d4850e 100%) !important;
+  color: var(--accent-text) !important;
+  border: none;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.08) !important;
+}
+
+@media (hover: hover) {
+  .btn-primary:hover {
+    background: linear-gradient(145deg, var(--accent-hover) 0%, var(--accent) 100%) !important;
   }
 }

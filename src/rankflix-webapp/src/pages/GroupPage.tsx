@@ -5,6 +5,7 @@ import confetti from "canvas-confetti";
 import {
   X, Pencil, Globe, Crown, Check, Shuffle, ArrowUp, Users,
   SlidersHorizontal, Eye, ChevronDown, ChevronUp, Film, Clock, Star, Link2,
+  MoreHorizontal, FileSpreadsheet,
 } from "lucide-react";
 import { api } from "../api/client";
 import type { ExcelImportResult, Group, GroupMedia, GroupStats, MediaSearchResult, PagedGroupMedia, UserDirectoryItem } from "../api/types";
@@ -82,6 +83,7 @@ export function GroupPage() {
   const [importToast, setImportToast] = useState<ExcelImportResult | null>(null);
   const [successToast, setSuccessToast] = useState<string | null>(null);
   const [inviteLoading, setInviteLoading] = useState(false);
+  const [showMoreMenu, setShowMoreMenu] = useState(false);
   const [memberModal, setMemberModal] = useState<SidebarMember | null>(null);
   const [pendingRemove, setPendingRemove] = useState<{ kind: "member"; userId: number; label: string } | { kind: "pending"; discordId: string; label: string } | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -1076,27 +1078,60 @@ export function GroupPage() {
             )}
           </div>
           {statsSummary && <div className="group-stats-summary group-stats-summary-mobile">{statsSummary}</div>}
-          <div className="row">
-            <button className="excel-btn" onClick={() => navigate(`/groups/${groupId}/suggestions`)}>
-              <Shuffle size={14} /> Suggestions
+          <div className="group-header-actions">
+            <button
+              className="group-action-btn"
+              onClick={() => navigate(`/groups/${groupId}/suggestions`)}
+              title="Suggestions"
+            >
+              <Shuffle size={15} />
+              <span>Suggestions</span>
             </button>
-            <button className="excel-btn" onClick={exportExcel}>Export .xlsx</button>
             {isGroupOwner && (
-              <label className="file-input-label excel-btn">
-                Import .xlsx
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  accept=".xlsx"
-                  onChange={(e) => e.target.files?.[0] && setPendingImportFile(e.target.files[0])}
-                />
-              </label>
-            )}
-            {isGroupOwner && (
-              <button className="excel-btn" onClick={copyInviteLink} disabled={inviteLoading}>
-                <Link2 size={14} /> {inviteLoading ? "…" : "Invite"}
+              <button
+                className="group-action-btn group-action-invite"
+                onClick={copyInviteLink}
+                disabled={inviteLoading}
+                title="Copy invite link"
+              >
+                <Link2 size={15} />
+                <span>{inviteLoading ? "Copying…" : "Invite"}</span>
               </button>
             )}
+            <div className="group-action-more-wrap">
+              <button
+                className="group-action-btn group-action-more-btn"
+                onClick={() => setShowMoreMenu((v) => !v)}
+                title="More"
+              >
+                <MoreHorizontal size={16} />
+              </button>
+              {showMoreMenu && (
+                <>
+                  <div className="group-more-backdrop" onClick={() => setShowMoreMenu(false)} />
+                  <div className="group-more-dropdown">
+                    <button
+                      type="button"
+                      className="group-more-item"
+                      onClick={() => { exportExcel(); setShowMoreMenu(false); }}
+                    >
+                      <FileSpreadsheet size={15} /> Export .xlsx
+                    </button>
+                    {isGroupOwner && (
+                      <label className="group-more-item file-input-label">
+                        <FileSpreadsheet size={15} /> Import .xlsx
+                        <input
+                          ref={fileInputRef}
+                          type="file"
+                          accept=".xlsx"
+                          onChange={(e) => { if (e.target.files?.[0]) setPendingImportFile(e.target.files[0]); setShowMoreMenu(false); }}
+                        />
+                      </label>
+                    )}
+                  </div>
+                </>
+              )}
+            </div>
           </div>
         </div>
 
@@ -1601,7 +1636,7 @@ export function GroupPage() {
                       <div className="member-sidebar-info">
                         <span className="member-sidebar-name">
                           {m.displayName}
-                          {m.isOwner && <span className="member-owner-badge" title="Owner"><Crown size={12} /></span>}
+                          {m.isOwner && <span className="member-owner-badge" title="Owner"><Crown size={12} fill="currentColor" strokeWidth={0} /></span>}
                         </span>
                         {(m.watchedCount > 0 || m.averageRatingGiven !== null) && (
                           <span className="member-sidebar-stats muted">

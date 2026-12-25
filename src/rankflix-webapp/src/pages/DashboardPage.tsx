@@ -161,7 +161,7 @@ export function DashboardPage() {
             All
           </button>
           <button type="button" className={viewFilter === "owner" ? "active" : ""} onClick={() => setViewFilter("owner")} title="Groups you own">
-            <Crown size={13} /> Owner
+            <Crown size={13} fill="currentColor" strokeWidth={0} /> Owner
           </button>
           {isAdmin && (
             <button type="button" className={viewFilter === "system" ? "active" : ""} onClick={() => setViewFilter("system")} title="Every group in the system, including ones you don't belong to">
