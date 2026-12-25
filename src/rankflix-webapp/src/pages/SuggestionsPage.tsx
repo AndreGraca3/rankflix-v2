@@ -316,10 +316,8 @@ export function SuggestionsPage() {
           </div>
         </div>
 
-        {error && (
-          <Toast variant="error" title={error} duration={7000} onClose={() => setError(null)} />
-          {successMsg && <Toast variant="success" title={successMsg} duration={4000} onClose={() => setSuccessMsg(null)} />}
-        )}
+        {error && <Toast variant="error" title={error} duration={7000} onClose={() => setError(null)} />}
+        {successMsg && <Toast variant="success" title={successMsg} duration={4000} onClose={() => setSuccessMsg(null)} />}
 
         <section className="random-pick-section">
           <div className="random-pick-header">
