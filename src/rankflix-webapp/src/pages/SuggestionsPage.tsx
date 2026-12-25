@@ -95,6 +95,7 @@ export function SuggestionsPage() {
   const [suggestions, setSuggestions] = useState<Suggestion[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [successMsg, setSuccessMsg] = useState<string | null>(null);
   const [successToast, setSuccessToast] = useState<string | null>(null);
   const [showAddModal, setShowAddModal] = useState(false);
   const [newPick, setNewPick] = useState<MediaSearchResult | null>(null);
@@ -258,6 +259,7 @@ export function SuggestionsPage() {
     setGroup({ ...group, spinsDisabledForMembers: next });
     try {
       await api.patch(`/api/groups/${groupId}`, { spinsDisabledForMembers: next });
+      setSuccessMsg(next ? "Suggestions locked — only owners can spin" : "Suggestions unlocked — everyone can spin");
     } catch (e) {
       setGroup((prev) => (prev ? { ...prev, spinsDisabledForMembers: !next } : prev));
       setError(e instanceof Error ? e.message : "Failed to update spin setting");
@@ -316,6 +318,7 @@ export function SuggestionsPage() {
 
         {error && (
           <Toast variant="error" title={error} duration={7000} onClose={() => setError(null)} />
+          {successMsg && <Toast variant="success" title={successMsg} duration={4000} onClose={() => setSuccessMsg(null)} />}
         )}
 
         <section className="random-pick-section">
