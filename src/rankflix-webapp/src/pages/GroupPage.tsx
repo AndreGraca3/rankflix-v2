@@ -1538,6 +1538,9 @@ export function GroupPage() {
               {mediaHasMore && <InfiniteScrollLoader sentinelRef={mediaSentinelRef} />}
           </div>
 
+          {membersExpanded && (
+            <div className="member-sheet-backdrop" onClick={() => setMembersExpanded(false)} />
+          )}
           <aside className={`member-sidebar${membersExpanded ? " expanded" : ""}`}>
             <div className="member-sidebar-header">
               <h2>Members — {group.members.length + group.pendingMembers.length}</h2>
