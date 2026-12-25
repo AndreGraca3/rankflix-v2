@@ -3,8 +3,10 @@ import { useNavigate, Link } from "react-router-dom";
 import { X } from "lucide-react";
 import { useAuth } from "../auth/AuthContext";
 import { Modal } from "../components/Modal";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
 
 export function LoginPage() {
+  useDocumentTitle("Login");
   const { login } = useAuth();
   const navigate = useNavigate();
   const [username, setUsername] = useState("");

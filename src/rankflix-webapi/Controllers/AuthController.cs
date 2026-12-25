@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using Rankflix.Models.Auth;
 using Rankflix.Services;
 
@@ -6,6 +7,7 @@ namespace Rankflix.Controllers;
 
 [ApiController]
 [Route("api/auth")]
+[EnableRateLimiting("auth")]
 public class AuthController(IAuthService authService, IWebHostEnvironment env) : ControllerBase
 {
     // Renamed once to unstick browsers holding an old Secure cookie from before the

@@ -37,6 +37,9 @@ public class AuthService(
     {
         username = UsernameValidator.ValidateAndTrim(username);
 
+        if (password.Length < 8)
+            throw new AppException("Password must be at least 8 characters", StatusCodes.Status400BadRequest);
+
         if (await userRepository.GetByUsernameAsync(username) is not null)
             throw new AppException("Username already in use", StatusCodes.Status409Conflict);
 

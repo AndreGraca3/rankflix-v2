@@ -32,6 +32,7 @@ builder.Services.AddScoped<IExcelService, ExcelService>();
 builder.Services.AddScoped<IUserStatsService, UserStatsService>();
 builder.Services.AddScoped<IGroupStatsService, GroupStatsService>();
 builder.Services.AddScoped<ISuggestionService, SuggestionService>();
+builder.Services.AddScoped<IGroupInviteService, GroupInviteService>();
 builder.Services.AddSingleton<ISseService, SseService>();
 
 var tmdbApiKey = builder.Configuration["Tmdb:ApiKey"];
@@ -73,6 +74,17 @@ builder.Services.AddAuthentication(options =>
     });
 
 builder.Services.AddAuthorization();
+
+builder.Services.AddRateLimiter(options =>
+{
+    options.AddFixedWindowLimiter("auth", o =>
+    {
+        o.PermitLimit = 10;
+        o.Window = TimeSpan.FromMinutes(1);
+        o.QueueLimit = 0;
+    });
+    options.RejectionStatusCode = 429;
+});
 
 builder.Services.AddCors(options =>
 {
@@ -126,12 +138,16 @@ app.UseExceptionHandler(errorApp =>
             type = "https://httpstatuses.io/500",
             title = "An unexpected error occurred",
             status = 500,
-            detail = ex?.Message ?? "Internal server error"
+            detail = app.Environment.IsDevelopment()
+                ? (ex?.Message ?? "Internal server error")
+                : "Internal server error"
         });
     });
 });
 
 app.UseCors(corsPolicy);
+
+app.UseRateLimiter();
 
 app.UseAuthentication();
 app.UseAuthorization();

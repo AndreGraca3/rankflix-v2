@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { X, Pencil, Trash2, Crown, Globe, Clapperboard, FileSpreadsheet, MoreHorizontal } from "lucide-react";
 import { api } from "../api/client";
 import type { Group } from "../api/types";
@@ -15,6 +16,7 @@ import { useServerEvent } from "../hooks/useServerEvent";
 import { useInfiniteList } from "../hooks/useInfiniteList";
 
 export function DashboardPage() {
+  useDocumentTitle("My Groups");
   const { user, adminViewEnabled } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();

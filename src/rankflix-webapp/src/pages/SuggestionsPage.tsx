@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { X, Dice5, Film, Plus, Lock, Unlock } from "lucide-react";
 import { api } from "../api/client";
 import type { Group, MediaSearchResult, Suggestion } from "../api/types";
@@ -90,6 +91,7 @@ export function SuggestionsPage() {
   const isAdmin = user?.role === "admin" && adminViewEnabled;
 
   const [group, setGroup] = useState<Group | null>(null);
+  useDocumentTitle(group ? `Suggestions — ${group.name}` : "Suggestions");
   const [suggestions, setSuggestions] = useState<Suggestion[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);

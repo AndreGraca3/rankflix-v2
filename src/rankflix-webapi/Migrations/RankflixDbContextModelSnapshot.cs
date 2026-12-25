@@ -65,6 +65,42 @@ namespace Rankflix.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Rankflix.Data.Entities.GroupInviteEntity", b =>
+                {
+                    b.Property<string>("Token")
+                        .HasMaxLength(48)
+                        .HasColumnType("character varying(48)")
+                        .HasColumnName("token");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<int>("CreatedBy")
+                        .HasColumnType("integer")
+                        .HasColumnName("created_by");
+
+                    b.Property<DateTime>("ExpiresAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("expires_at");
+
+                    b.Property<int>("GroupId")
+                        .HasColumnType("integer")
+                        .HasColumnName("group_id");
+
+                    b.HasKey("Token");
+
+                    b.HasIndex("CreatedBy");
+
+                    b.HasIndex("ExpiresAt");
+
+                    b.HasIndex("GroupId");
+
+                    b.ToTable("rank_group_invite");
+                });
+
             modelBuilder.Entity("Rankflix.Data.Entities.PendingGroupMemberEntity", b =>
                 {
                     b.Property<int>("GroupId")
@@ -423,6 +459,21 @@ namespace Rankflix.Migrations
 
                             t.HasCheckConstraint("ck_user_status", "status in ('online', 'invisible')");
                         });
+                });
+
+            modelBuilder.Entity("Rankflix.Data.Entities.GroupInviteEntity", b =>
+                {
+                    b.HasOne("Rankflix.Data.Entities.UserEntity", null)
+                        .WithMany()
+                        .HasForeignKey("CreatedBy")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Rankflix.Data.Entities.RankGroupEntity", null)
+                        .WithMany()
+                        .HasForeignKey("GroupId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Rankflix.Data.Entities.PendingGroupMemberEntity", b =>

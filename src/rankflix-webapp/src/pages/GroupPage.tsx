@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useParams, useNavigate, useLocation } from "react-router-dom";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import confetti from "canvas-confetti";
 import {
   X, Pencil, Globe, Crown, Check, Shuffle, ArrowUp, Users,
-  SlidersHorizontal, Eye, ChevronDown, ChevronUp, Film, Clock, Star,
-  MoreHorizontal, Trash2,
+  SlidersHorizontal, Eye, ChevronDown, ChevronUp, Film, Clock, Star, Link2,
 } from "lucide-react";
 import { api } from "../api/client";
 import type { ExcelImportResult, Group, GroupMedia, GroupStats, MediaSearchResult, PagedGroupMedia, UserDirectoryItem } from "../api/types";
@@ -40,6 +40,7 @@ export function GroupPage() {
   const { isOnline } = usePresence();
   const isAdmin = user?.role === "admin" && adminViewEnabled;
   const [group, setGroup] = useState<Group | null>(null);
+  useDocumentTitle(group?.name ?? "");
   const [media, setMedia] = useState<GroupMedia[]>([]);
   // Kept in sync with `media` via effect below so async callbacks (SSE patches, post-save
   // resyncs) can read the *current* list/length without depending on a stale render's closure.
@@ -80,8 +81,8 @@ export function GroupPage() {
   const [mediaSearch, setMediaSearch] = useState("");
   const [importToast, setImportToast] = useState<ExcelImportResult | null>(null);
   const [successToast, setSuccessToast] = useState<string | null>(null);
+  const [inviteLoading, setInviteLoading] = useState(false);
   const [memberModal, setMemberModal] = useState<SidebarMember | null>(null);
-  const [mediaRowMenu, setMediaRowMenu] = useState<number | null>(null);
   const [pendingRemove, setPendingRemove] = useState<{ kind: "member"; userId: number; label: string } | { kind: "pending"; discordId: string; label: string } | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -765,6 +766,20 @@ export function GroupPage() {
     }
   };
 
+  const copyInviteLink = async () => {
+    setInviteLoading(true);
+    try {
+      const { token } = await api.post<{ token: string }>(`/api/groups/${groupId}/invite`);
+      const link = `${window.location.origin}/invite/${token}`;
+      await navigator.clipboard.writeText(link);
+      setSuccessToast("Invite link copied! Valid for 7 days.");
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Failed to generate invite link");
+    } finally {
+      setInviteLoading(false);
+    }
+  };
+
   const removeMedia = async (tmdbId: number) => {
     const prevMedia = media;
     const prevTotalCount = mediaTotalCount;
@@ -1076,6 +1091,11 @@ export function GroupPage() {
                   onChange={(e) => e.target.files?.[0] && setPendingImportFile(e.target.files[0])}
                 />
               </label>
+            )}
+            {isGroupOwner && (
+              <button className="excel-btn" onClick={copyInviteLink} disabled={inviteLoading}>
+                <Link2 size={14} /> {inviteLoading ? "…" : "Invite"}
+              </button>
             )}
           </div>
         </div>
@@ -1423,7 +1443,7 @@ export function GroupPage() {
                     <li
                       key={`${m.tmdbId}:${mediaFilterSignature}`}
                       className="media-row-enter"
-                      style={{ animationDelay: `${Math.min(posInPage, 15) * 25}ms`, position: "relative" }}
+                      style={{ animationDelay: `${Math.min(posInPage, 15) * 25}ms` }}
                     >
                       <button type="button" className="media-ranking-row" onClick={() => setSelectedTmdbId(m.tmdbId)}>
                         <div className="media-ranking-number-wrap">
@@ -1474,40 +1494,7 @@ export function GroupPage() {
                         </div>
                       </button>
 
-                      {/* Mobile-only 3-dots row menu */}
-                      <div className="media-row-menu-wrap" onClick={(e) => e.stopPropagation()}>
-                        <button
-                          type="button"
-                          className="media-row-menu-trigger"
-                          aria-label="Row actions"
-                          onClick={() => setMediaRowMenu(mediaRowMenu === m.tmdbId ? null : m.tmdbId)}
-                        >
-                          <MoreHorizontal size={16} />
-                        </button>
-                        {mediaRowMenu === m.tmdbId && (
-                          <>
-                            <div className="media-row-menu-backdrop" onClick={() => setMediaRowMenu(null)} />
-                            <div className="media-row-menu-dropdown">
-                              <button
-                                type="button"
-                                className="media-row-menu-item"
-                                onClick={() => { setSelectedTmdbId(m.tmdbId); setMediaRowMenu(null); }}
-                              >
-                                Details
-                              </button>
-                              {isGroupOwner && (
-                                <button
-                                  type="button"
-                                  className="media-row-menu-item media-row-menu-item-danger"
-                                  onClick={() => { removeMedia(m.tmdbId); setMediaRowMenu(null); }}
-                                >
-                                  <Trash2 size={13} /> Remove
-                                </button>
-                              )}
-                            </div>
-                          </>
-                        )}
-                      </div>
+
                     </li>
                   );
                 })}

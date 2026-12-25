@@ -12,6 +12,8 @@ public class MediaSearchController(IMediaSearchService searchService) : Controll
     [HttpGet]
     public async Task<ActionResult<List<MediaSearchResult>>> Search([FromQuery] string query)
     {
+        if (string.IsNullOrWhiteSpace(query)) return Ok(new List<MediaSearchResult>());
+        if (query.Length > 200) query = query[..200];
         return await searchService.SearchAsync(query);
     }
 }

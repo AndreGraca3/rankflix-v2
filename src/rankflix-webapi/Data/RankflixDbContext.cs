@@ -15,6 +15,7 @@ public class RankflixDbContext(DbContextOptions<RankflixDbContext> options) : Db
     public DbSet<ReviewEntity> Reviews => Set<ReviewEntity>();
     public DbSet<PendingGroupMemberEntity> PendingGroupMembers => Set<PendingGroupMemberEntity>();
     public DbSet<RankGroupSuggestionEntity> RankGroupSuggestions => Set<RankGroupSuggestionEntity>();
+    public DbSet<GroupInviteEntity> GroupInvites => Set<GroupInviteEntity>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -137,6 +138,18 @@ public class RankflixDbContext(DbContextOptions<RankflixDbContext> options) : Db
             e.HasOne<RankGroupEntity>().WithMany().HasForeignKey(s => s.GroupId).OnDelete(DeleteBehavior.Cascade);
             e.HasOne<MediaEntity>().WithMany().HasForeignKey(s => s.TmdbId).OnDelete(DeleteBehavior.Restrict);
             e.HasOne<UserEntity>().WithMany().HasForeignKey(s => s.AddedBy).OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<GroupInviteEntity>(e =>
+        {
+            e.HasKey(i => i.Token);
+            e.Property(i => i.Token).HasMaxLength(48);
+            e.Property(i => i.CreatedAt).HasDefaultValueSql("now()");
+            e.HasIndex(i => i.GroupId);
+            e.HasIndex(i => i.CreatedBy);
+            e.HasIndex(i => i.ExpiresAt);
+            e.HasOne<RankGroupEntity>().WithMany().HasForeignKey(i => i.GroupId).OnDelete(DeleteBehavior.Cascade);
+            e.HasOne<UserEntity>().WithMany().HasForeignKey(i => i.CreatedBy).OnDelete(DeleteBehavior.Restrict);
         });
     }
 }

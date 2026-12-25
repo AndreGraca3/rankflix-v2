@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Pencil, Star } from "lucide-react";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useAuth } from "../auth/AuthContext";
 import { NavBar } from "../components/NavBar";
 import { Avatar } from "../components/Avatar";
@@ -10,6 +11,7 @@ import { api } from "../api/client";
 import type { UserStats } from "../api/types";
 
 export function ProfilePage() {
+  useDocumentTitle("Profile");
   const { user, updateProfile, changePassword } = useAuth();
   const [username, setUsername] = useState(user?.username ?? "");
   const [displayName, setDisplayName] = useState(user?.displayName ?? "");

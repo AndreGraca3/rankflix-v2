@@ -29,9 +29,11 @@ public class ExcelController(IExcelService excelService, IGroupService groupServ
     }
 
     [HttpPost("import")]
+    [RequestSizeLimit(10_000_000)]
     public async Task<IActionResult> Import(int groupId, IFormFile file)
     {
         if (file.Length == 0) return BadRequest("No file uploaded");
+        if (file.Length > 10 * 1024 * 1024) return BadRequest("File too large (max 10 MB)");
 
         try
         {

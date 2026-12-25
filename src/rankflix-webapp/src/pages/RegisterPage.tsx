@@ -1,11 +1,13 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { Pencil } from "lucide-react";
 import { useAuth } from "../auth/AuthContext";
 import { Avatar } from "../components/Avatar";
 import { ImageUploadButton } from "../components/ImageUploadButton";
 
 export function RegisterPage() {
+  useDocumentTitle("Register");
   const { register } = useAuth();
   const navigate = useNavigate();
   const [username, setUsername] = useState("");

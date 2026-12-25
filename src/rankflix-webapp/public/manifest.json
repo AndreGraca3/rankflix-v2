@@ -1,0 +1,17 @@
+{
+  "name": "Rankflix",
+  "short_name": "Rankflix",
+  "description": "Your group's movie & series rankings",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#09090c",
+  "theme_color": "#f5a623",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any",
+      "purpose": "any maskable"
+    }
+  ]
+}
