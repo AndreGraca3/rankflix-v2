@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import { Star, Film, Tv, BarChart2, List } from "lucide-react";
+import { Star, Film, Tv, BarChart2 } from "lucide-react";
 import { api } from "../api/client";
 import { Avatar } from "../components/Avatar";
 import { NavBar } from "../components/NavBar";
@@ -106,12 +106,6 @@ export function PublicProfilePage() {
                 </span>
                 <span className="public-profile-stat-label">
                   <Star size={12} fill="currentColor" strokeWidth={0} /> Avg. rating
-                </span>
-              </div>
-              <div className="public-profile-stat">
-                <span className="public-profile-stat-value">{profile.stats.totalGroups}</span>
-                <span className="public-profile-stat-label">
-                  <List size={12} /> Lists
                 </span>
               </div>
             </div>
