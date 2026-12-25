@@ -85,7 +85,7 @@ export function LoginPage() {
           </Modal>
         )}
         <p>
-          No account? <Link to="/register">Register</Link>
+          No account? <Link to={`/register${searchParams.get("redirect") ? `?redirect=${searchParams.get("redirect")}` : ""}`}>Register</Link>
         </p>
       </div>
     </div>

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, useSearchParams, Link } from "react-router-dom";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { Pencil } from "lucide-react";
 import { useAuth } from "../auth/AuthContext";
@@ -10,6 +10,7 @@ export function RegisterPage() {
   useDocumentTitle("Register");
   const { register } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const [username, setUsername] = useState("");
   const [displayName, setDisplayName] = useState("");
   const [password, setPassword] = useState("");
@@ -23,7 +24,8 @@ export function RegisterPage() {
     setSubmitting(true);
     try {
       await register(username, password, displayName, avatarUrl ?? undefined);
-      navigate("/");
+      const redirect = searchParams.get("redirect");
+      navigate(redirect && redirect.startsWith("/") ? redirect : "/");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Registration failed");
     } finally {
@@ -96,7 +98,7 @@ export function RegisterPage() {
           </button>
         </form>
         <p>
-          Already have an account? <Link to="/login">Sign in</Link>
+          Already have an account? <Link to={`/login${searchParams.get("redirect") ? `?redirect=${searchParams.get("redirect")}` : ""}`}>Sign in</Link>
         </p>
       </div>
     </div>
