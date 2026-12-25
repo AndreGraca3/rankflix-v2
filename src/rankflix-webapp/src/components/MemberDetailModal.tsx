@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { X, Crown, Link2, Unlink2, ExternalLink } from "lucide-react";
+import Skeleton, { SkeletonTheme } from "react-loading-skeleton";
+import "react-loading-skeleton/dist/skeleton.css";
 import { Avatar } from "./Avatar";
 import { useScrollLock } from "../hooks/useScrollLock";
 import { formatWatchTime } from "../utils/time";
@@ -133,36 +135,49 @@ export function MemberDetailModal({
         )}
 
         <p className="member-modal-stats-label muted">In this group</p>
-        <div className="member-modal-stats">
-          <div className="member-modal-stat">
-            <span className="member-modal-stat-value">{stats ? stats.moviesWatched + stats.tvWatched : 0}</span>
-            <span className="member-modal-stat-label">Watched</span>
+        {!stats && kind === "real" ? (
+          <SkeletonTheme baseColor="var(--surface)" highlightColor="var(--bg-elevated)">
+            <div className="member-modal-stats">
+              {Array.from({ length: 6 }).map((_, i) => (
+                <div className="member-modal-stat" key={i}>
+                  <Skeleton width={36} height={22} />
+                  <Skeleton width="70%" height={10} style={{ marginTop: 4 }} />
+                </div>
+              ))}
+            </div>
+          </SkeletonTheme>
+        ) : (
+          <div className="member-modal-stats">
+            <div className="member-modal-stat">
+              <span className="member-modal-stat-value">{stats ? stats.moviesWatched + stats.tvWatched : 0}</span>
+              <span className="member-modal-stat-label">Watched</span>
+            </div>
+            <div className="member-modal-stat">
+              <span className="member-modal-stat-value">{stats?.moviesWatched ?? 0}</span>
+              <span className="member-modal-stat-label">Movies</span>
+            </div>
+            <div className="member-modal-stat">
+              <span className="member-modal-stat-value">{stats?.tvWatched ?? 0}</span>
+              <span className="member-modal-stat-label">Shows</span>
+            </div>
+            <div className="member-modal-stat">
+              <span className="member-modal-stat-value">{stats?.totalRatingsGiven ?? 0}</span>
+              <span className="member-modal-stat-label">Rated</span>
+            </div>
+            <div className="member-modal-stat">
+              <span className="member-modal-stat-value">
+                {stats?.averageRatingGiven != null ? stats.averageRatingGiven.toFixed(1) : "—"}
+              </span>
+              <span className="member-modal-stat-label">Avg. rating</span>
+            </div>
+            <div className="member-modal-stat">
+              <span className="member-modal-stat-value">
+                {stats && stats.watchTimeMinutes > 0 ? formatWatchTime(stats.watchTimeMinutes) : "—"}
+              </span>
+              <span className="member-modal-stat-label">Watch time</span>
+            </div>
           </div>
-          <div className="member-modal-stat">
-            <span className="member-modal-stat-value">{stats?.moviesWatched ?? 0}</span>
-            <span className="member-modal-stat-label">Movies</span>
-          </div>
-          <div className="member-modal-stat">
-            <span className="member-modal-stat-value">{stats?.tvWatched ?? 0}</span>
-            <span className="member-modal-stat-label">Shows</span>
-          </div>
-          <div className="member-modal-stat">
-            <span className="member-modal-stat-value">{stats?.totalRatingsGiven ?? 0}</span>
-            <span className="member-modal-stat-label">Rated</span>
-          </div>
-          <div className="member-modal-stat">
-            <span className="member-modal-stat-value">
-              {stats?.averageRatingGiven != null ? stats.averageRatingGiven.toFixed(1) : "—"}
-            </span>
-            <span className="member-modal-stat-label">Avg. rating</span>
-          </div>
-          <div className="member-modal-stat">
-            <span className="member-modal-stat-value">
-              {stats && stats.watchTimeMinutes > 0 ? formatWatchTime(stats.watchTimeMinutes) : "—"}
-            </span>
-            <span className="member-modal-stat-label">Watch time</span>
-          </div>
-        </div>
+        )}
       </div>
     </div>
   );

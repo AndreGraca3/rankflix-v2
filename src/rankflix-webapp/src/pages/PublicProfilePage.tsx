@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Star, Film, Tv, BarChart2 } from "lucide-react";
+import Skeleton, { SkeletonTheme } from "react-loading-skeleton";
+import "react-loading-skeleton/dist/skeleton.css";
 import { api } from "../api/client";
 import { Avatar } from "../components/Avatar";
 import { NavBar } from "../components/NavBar";
@@ -51,11 +53,21 @@ export function PublicProfilePage() {
       <NavBar />
       <main className="public-profile-page">
         {loading ? (
-          <div className="public-profile-loading">
-            <div className="skeleton" style={{ width: 80, height: 80, borderRadius: "50%" }} />
-            <div className="skeleton" style={{ width: 160, height: 22, borderRadius: 6 }} />
-            <div className="skeleton" style={{ width: 100, height: 14, borderRadius: 6 }} />
-          </div>
+          <SkeletonTheme baseColor="var(--surface)" highlightColor="var(--bg-elevated)">
+            <div className="public-profile-loading">
+              <Skeleton circle width={80} height={80} />
+              <Skeleton width={160} height={22} borderRadius={6} />
+              <Skeleton width={100} height={13} borderRadius={6} />
+            </div>
+            <div className="public-profile-stats-grid" style={{ marginTop: 28 }}>
+              {Array.from({ length: 5 }).map((_, i) => (
+                <div className="public-profile-stat" key={i}>
+                  <Skeleton width={40} height={26} />
+                  <Skeleton width="70%" height={10} style={{ marginTop: 4 }} />
+                </div>
+              ))}
+            </div>
+          </SkeletonTheme>
         ) : notFound ? (
           <div className="public-profile-not-found">
             <p style={{ fontSize: 48, margin: "0 0 16px" }}>👤</p>

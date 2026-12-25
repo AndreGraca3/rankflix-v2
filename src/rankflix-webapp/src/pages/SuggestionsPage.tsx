@@ -95,7 +95,6 @@ export function SuggestionsPage() {
   const [suggestions, setSuggestions] = useState<Suggestion[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [successMsg, setSuccessMsg] = useState<string | null>(null);
   const [successToast, setSuccessToast] = useState<string | null>(null);
   const [showAddModal, setShowAddModal] = useState(false);
   const [newPick, setNewPick] = useState<MediaSearchResult | null>(null);
@@ -259,7 +258,7 @@ export function SuggestionsPage() {
     setGroup({ ...group, spinsDisabledForMembers: next });
     try {
       await api.patch(`/api/groups/${groupId}`, { spinsDisabledForMembers: next });
-      setSuccessMsg(next ? "Suggestions locked — only owners can spin" : "Suggestions unlocked — everyone can spin");
+      setSuccessToast(next ? "Suggestions locked — only owners can spin" : "Suggestions unlocked — everyone can spin");
     } catch (e) {
       setGroup((prev) => (prev ? { ...prev, spinsDisabledForMembers: !next } : prev));
       setError(e instanceof Error ? e.message : "Failed to update spin setting");
@@ -317,7 +316,6 @@ export function SuggestionsPage() {
         </div>
 
         {error && <Toast variant="error" title={error} duration={7000} onClose={() => setError(null)} />}
-        {successMsg && <Toast variant="success" title={successMsg} duration={4000} onClose={() => setSuccessMsg(null)} />}
 
         <section className="random-pick-section">
           <div className="random-pick-header">
@@ -327,11 +325,6 @@ export function SuggestionsPage() {
                 type="button"
                 className={`spin-toggle-btn${group?.spinsDisabledForMembers ? " active" : ""}`}
                 onClick={toggleSpinsDisabled}
-                title={
-                  group?.spinsDisabledForMembers
-                    ? "Spins are disabled for members - click to allow"
-                    : "Spins are allowed for members - click to disable"
-                }
               >
                 {group?.spinsDisabledForMembers ? <Lock size={15} /> : <Unlock size={15} />}
               </button>

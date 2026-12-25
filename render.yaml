@@ -1,0 +1,50 @@
+services:
+  # ── Backend API (Docker / .NET 8) ───────────────────────────────
+  - type: web
+    name: rankflix-api
+    runtime: docker
+    dockerfilePath: ./src/rankflix-webapi/Dockerfile
+    dockerContext: ./src/rankflix-webapi
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      # Supabase direct connection string (supports EF Core migrations)
+      # Format: Host=db.<project-ref>.supabase.co;Port=5432;Database=postgres;Username=postgres;Password=<your-db-password>;Ssl Mode=Require
+      - key: ConnectionStrings__RankflixDatabase
+        sync: false
+      # Minimum 32 characters — generate a random value and paste it here
+      - key: Jwt__SecretKey
+        sync: false
+      # Your deployed frontend URL, e.g. https://rankflix.onrender.com
+      - key: Cors__AllowedOrigins__0
+        sync: false
+      # Optional: TMDB API key for movie metadata search
+      - key: Tmdb__ApiKey
+        sync: false
+
+  # ── Frontend (React / Vite static site) ─────────────────────────
+  - type: web
+    name: rankflix-web
+    runtime: static
+    rootDir: src/rankflix-webapp
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    pullRequestPreviewsEnabled: false
+    headers:
+      - path: /*
+        name: Cache-Control
+        value: no-cache
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+    routes:
+      # SPA fallback — React Router handles all client-side routes
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      # Your deployed backend URL, e.g. https://rankflix-api.onrender.com
+      - key: VITE_API_URL
+        sync: false

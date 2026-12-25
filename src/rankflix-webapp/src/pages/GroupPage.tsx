@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useParams, useNavigate, useLocation } from "react-router-dom";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import confetti from "canvas-confetti";
+import Skeleton, { SkeletonTheme } from "react-loading-skeleton";
+import "react-loading-skeleton/dist/skeleton.css";
 import {
   X, Pencil, Globe, Crown, Check, Shuffle, ArrowUp, Users,
   SlidersHorizontal, Eye, ChevronDown, ChevronUp, Film, Clock, Star, Link2,
@@ -1078,7 +1080,13 @@ export function GroupPage() {
               </button>
             )}
           </div>
-          {statsSummary && <div className="group-stats-summary group-stats-summary-mobile">{statsSummary}</div>}
+          <div className="group-stats-summary group-stats-summary-mobile">
+            {groupStats === null ? (
+              <SkeletonTheme baseColor="var(--surface)" highlightColor="var(--bg-elevated)">
+                <Skeleton width={110} height={13} />
+              </SkeletonTheme>
+            ) : statsSummary}
+          </div>
           <div className="group-header-actions">
             <button
               className="group-action-btn"
@@ -1136,7 +1144,13 @@ export function GroupPage() {
           </div>
         </div>
 
-        {statsSummary && <div className="group-stats-summary group-stats-summary-desktop">{statsSummary}</div>}
+        <div className="group-stats-summary group-stats-summary-desktop">
+          {groupStats === null ? (
+            <SkeletonTheme baseColor="var(--surface)" highlightColor="var(--bg-elevated)">
+              <Skeleton width={110} height={13} />
+            </SkeletonTheme>
+          ) : statsSummary}
+        </div>
 
         {isGroupOwner && showEditGroup && (
           <Modal modalClassName="media-modal group-edit-modal" onClose={() => setShowEditGroup(false)}>
@@ -1642,7 +1656,11 @@ export function GroupPage() {
                           {m.displayName}
                           {m.isOwner && <span className="member-owner-badge" title="Owner"><Crown size={12} fill="currentColor" strokeWidth={0} /></span>}
                         </span>
-                        {(m.watchedCount > 0 || m.averageRatingGiven !== null) && (
+                        {groupStats === null ? (
+                          <SkeletonTheme baseColor="var(--surface)" highlightColor="var(--bg-elevated)">
+                            <Skeleton width={70} height={11} />
+                          </SkeletonTheme>
+                        ) : (m.watchedCount > 0 || m.averageRatingGiven !== null) && (
                           <span className="member-sidebar-stats muted">
                             {memberStatLine(m.watchedCount, m.averageRatingGiven)}
                           </span>

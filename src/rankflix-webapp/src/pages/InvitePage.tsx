@@ -4,6 +4,7 @@ import { Users, Film } from "lucide-react";
 import { api } from "../api/client";
 import { useAuth } from "../auth/AuthContext";
 import { NavBar } from "../components/NavBar";
+import { Spinner } from "../components/Spinner";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 
 interface InviteInfo {
@@ -56,7 +57,7 @@ export function InvitePage() {
         textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center", gap: 0,
       }}>
         {loading ? (
-          <p className="muted">Loading…</p>
+          <Spinner />
         ) : error ? (
           <>
             <p style={{ fontSize: 56, margin: "0 0 16px" }}>🔗</p>
