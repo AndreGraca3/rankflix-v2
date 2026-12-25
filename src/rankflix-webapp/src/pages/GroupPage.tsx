@@ -1506,6 +1506,7 @@ export function GroupPage() {
                           )}
                         </div>
                         <div className="media-ranking-poster-wrap">
+                          <span className="media-row-rank-badge">#{i + 1}</span>
                           {m.posterUrl ? (
                             <img className="media-ranking-poster" src={m.posterUrl} alt={m.title} />
                           ) : (

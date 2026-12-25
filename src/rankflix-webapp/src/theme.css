@@ -657,8 +657,10 @@ html {
 
 /* ── Responsive mobile refinements ─────────────────────────────── */
 @media (max-width: 680px) {
-  /* iOS safe-area padding for bottom bar */
+  /* iOS safe-area padding + more horizontal breathing room */
   .page {
+    padding-left: 18px;
+    padding-right: 18px;
     padding-bottom: calc(48px + env(safe-area-inset-bottom));
   }
 
@@ -691,44 +693,90 @@ html {
     -webkit-backdrop-filter: blur(16px) saturate(160%);
   }
 
-  /* Media ranking rows: more breathing room */
+  /* ── Media ranking rows: full mobile rewrite ─────────────────── */
   .media-ranking-row {
     padding: 12px 14px;
-    gap: 12px;
-    border-radius: 12px;
+    gap: 14px;
+    border-radius: 14px;
   }
 
-  /* Fix #1 number clipping: widen wrap to fit the larger bold font */
+  /* Rank number column hidden — rank moves to a badge on the poster */
   .media-ranking-number-wrap {
-    width: 36px;
+    display: none;
   }
 
-  .media-ranking-number {
-    width: 36px;
-    font-size: 18px;
+  .media-ranking-poster-wrap {
+    position: relative;
+    width: 64px;
+    flex-shrink: 0;
   }
 
-  /* Use solid accent instead of gradient on mobile — background-clip:text
-     can fail inside <button> on some mobile browsers (iOS Safari) */
-  .media-ranking-list li:first-child .media-ranking-number {
-    font-size: 22px;
-    background: none;
-    -webkit-background-clip: unset;
-    background-clip: unset;
-    -webkit-text-fill-color: unset;
-    color: var(--accent);
+  .media-ranking-poster {
+    width: 64px;
+    height: 96px;
+    border-radius: 8px;
+  }
+
+  /* Rank badge overlaid on poster top-left */
+  .media-row-rank-badge {
+    display: flex;
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.72);
+    border-radius: 4px;
+    padding: 3px 5px;
+    z-index: 1;
+    letter-spacing: 0.01em;
   }
 
   .media-ranking-info {
-    gap: 3px;
+    flex: 1;
+    min-width: 0;
+    gap: 5px;
+  }
+
+  .media-ranking-info .media-card-title {
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  /* Keep meta items horizontal (index.css stacks them on mobile) */
+  .media-ranking-meta {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .media-ranking-meta-item + .media-ranking-meta-item::before {
+    content: "·";
+    margin: 0 4px;
   }
 
   .media-ranking-score-wrap {
-    gap: 1px;
+    flex-shrink: 0;
+    gap: 3px;
   }
 
   .media-ranking-score {
-    gap: 3px;
+    font-size: 20px;
+    gap: 4px;
+  }
+
+  .media-ranking-rated-count {
+    font-size: 11px;
+    text-align: right;
   }
 
   /* Full-width buttons in auth forms */
@@ -1540,6 +1588,17 @@ button:disabled {
     min-height: 0;
   }
 
+  /* Fix nested scroll: list must NOT be an independent scroller inside the sheet.
+     The body above is the scroller — the list just grows to its natural height. */
+  .member-sidebar.expanded .member-sidebar-list {
+    max-height: none;
+    overflow-y: visible;
+  }
+
+  .member-sidebar-row {
+    padding: 11px 14px;
+  }
+
   /* always show body inside the sheet */
   .member-sidebar-body.expanded,
   .member-sidebar.expanded .member-sidebar-body {
@@ -1731,6 +1790,11 @@ button:disabled {
   .btn-primary:hover {
     background: linear-gradient(145deg, var(--accent-hover) 0%, var(--accent) 100%) !important;
   }
+}
+
+/* Rank badge: only visible on mobile (shown via media query) */
+.media-row-rank-badge {
+  display: none;
 }
 
 /* Autocomplete search spinner */
