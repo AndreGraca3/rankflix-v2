@@ -132,6 +132,7 @@ export function MemberDetailModal({
           </button>
         )}
 
+        <p className="member-modal-stats-label muted">In this group</p>
         <div className="member-modal-stats">
           <div className="member-modal-stat">
             <span className="member-modal-stat-value">{stats ? stats.moviesWatched + stats.tvWatched : 0}</span>
