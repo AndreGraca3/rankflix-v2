@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, useSearchParams, Link } from "react-router-dom";
 import { X } from "lucide-react";
 import { useAuth } from "../auth/AuthContext";
 import { Modal } from "../components/Modal";
@@ -9,6 +9,7 @@ export function LoginPage() {
   useDocumentTitle("Login");
   const { login } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -21,7 +22,8 @@ export function LoginPage() {
     setSubmitting(true);
     try {
       await login(username, password);
-      navigate("/");
+      const redirect = searchParams.get("redirect");
+      navigate(redirect && redirect.startsWith("/") ? redirect : "/");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Login failed");
     } finally {

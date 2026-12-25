@@ -89,11 +89,6 @@ export function MemberDetailModal({
               {isOwner && <span className="member-owner-badge" title="Owner"><Crown size={13} /></span>}
               {kind === "pending" && <span className="member-pending-badge">Pending</span>}
             </h2>
-            {kind === "real" && (
-              <p className={`muted member-modal-presence${online ? " online" : ""}`}>
-                {online ? "● Online" : "○ Offline"}
-              </p>
-            )}
             {canManage && (
               <p className="muted member-modal-discord">
                 {discordId
