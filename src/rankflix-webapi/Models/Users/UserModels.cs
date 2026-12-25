@@ -70,3 +70,11 @@ public class UserStatsResponse
     public double? AverageRatingGiven { get; init; }
     public TopMediaResponse? TopRated { get; init; }
 }
+
+public class PublicProfileResponse
+{
+    public required string Username { get; init; }
+    public required string DisplayName { get; init; }
+    public string? AvatarUrl { get; init; }
+    public required UserStatsResponse Stats { get; init; }
+}

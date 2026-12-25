@@ -371,5 +371,24 @@ public class UserController(IUserRepository userRepository, RankflixDbContext db
         return await statsService.GetStatsAsync(GetUserId());
     }
 
+    [HttpGet("{username}/public")]
+    [AllowAnonymous]
+    public async Task<ActionResult<PublicProfileResponse>> GetPublicProfile(
+        string username,
+        [FromServices] IUserStatsService statsService)
+    {
+        var user = await userRepository.GetByUsernameAsync(username);
+        if (user is null) return NotFound();
+
+        var stats = await statsService.GetStatsAsync(user.Id);
+        return new PublicProfileResponse
+        {
+            Username = user.Username,
+            DisplayName = user.DisplayName,
+            AvatarUrl = user.AvatarUrl,
+            Stats = stats,
+        };
+    }
+
     private int GetUserId() => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
 }

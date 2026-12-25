@@ -14,6 +14,7 @@ import { SuggestionsPage } from "./pages/SuggestionsPage";
 import { UsersPage } from "./pages/UsersPage";
 import { ProfilePage } from "./pages/ProfilePage";
 import { InvitePage } from "./pages/InvitePage";
+import { PublicProfilePage } from "./pages/PublicProfilePage";
 
 function OfflineToast() {
   const [offline, setOffline] = useState(!navigator.onLine);
@@ -49,6 +50,7 @@ function App() {
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
             <Route path="/invite/:token" element={<InvitePage />} />
+            <Route path="/u/:username" element={<PublicProfilePage />} />
             <Route
               path="/"
               element={
