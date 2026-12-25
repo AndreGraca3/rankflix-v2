@@ -1732,3 +1732,27 @@ button:disabled {
     background: linear-gradient(145deg, var(--accent-hover) 0%, var(--accent) 100%) !important;
   }
 }
+
+/* Autocomplete search spinner */
+.autocomplete-input-wrap {
+  position: relative;
+}
+
+.autocomplete-input-wrap input {
+  width: 100%;
+  padding-right: 2rem;
+}
+
+.autocomplete-spinner {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  animation: spin 0.7s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes spin {
+  to { transform: translateY(-50%) rotate(360deg); }
+}

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { Loader2 } from "lucide-react";
 import { api } from "../api/client";
 import type { MediaSearchResult } from "../api/types";
 import { useDropdownOutsideClick } from "./useDropdownOutsideClick";
@@ -12,6 +13,7 @@ export function MediaAutocomplete({ onSelect }: MediaAutocompleteProps) {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<MediaSearchResult[]>([]);
   const [open, setOpen] = useState(false);
+  const [searching, setSearching] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const dropdownRef = useRef<HTMLUListElement>(null);
@@ -29,8 +31,10 @@ export function MediaAutocomplete({ onSelect }: MediaAutocompleteProps) {
     }
     if (query.trim().length < 2) {
       setResults([]);
+      setSearching(false);
       return;
     }
+    setSearching(true);
     const handle = setTimeout(() => {
       api
         .get<MediaSearchResult[]>(`/api/media/search?query=${encodeURIComponent(query)}`)
@@ -38,7 +42,8 @@ export function MediaAutocomplete({ onSelect }: MediaAutocompleteProps) {
           setResults(r);
           setOpen(true);
         })
-        .catch(() => setResults([]));
+        .catch(() => setResults([]))
+        .finally(() => setSearching(false));
     }, 300);
     return () => clearTimeout(handle);
   }, [query]);
@@ -70,17 +75,24 @@ export function MediaAutocomplete({ onSelect }: MediaAutocompleteProps) {
     setOpen(false);
   };
 
+  const showDropdown = open && results.length > 0;
+  const showSearching = searching && query.trim().length >= 2;
+
   return (
     <div className="autocomplete" ref={containerRef}>
-      <input
-        ref={inputRef}
-        placeholder="Search a movie or show title..."
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-        onFocus={() => results.length > 0 && setOpen(true)}
-      />
-      {open &&
-        results.length > 0 &&
+      <div className="autocomplete-input-wrap">
+        <input
+          ref={inputRef}
+          placeholder="Search a movie or show title..."
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          onFocus={() => results.length > 0 && setOpen(true)}
+        />
+        {showSearching && (
+          <Loader2 size={15} className="autocomplete-spinner" />
+        )}
+      </div>
+      {showDropdown &&
         createPortal(
           <ul
             className="autocomplete-dropdown autocomplete-dropdown-portal"
