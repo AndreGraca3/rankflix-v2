@@ -21,7 +21,7 @@ export function UsersPage() {
   const [editDiscordId, setEditDiscordId] = useState("");
   const [editRole, setEditRole] = useState("member");
   const [newPassword, setNewPassword] = useState<string | null>(null);
-  const [confirmingDelete, setConfirmingDelete] = useState(false);
+  const [deletingUser, setDeletingUser] = useState<UserListItem | null>(null);
 
   const loadUsers = () =>
     api
@@ -46,7 +46,7 @@ export function UsersPage() {
     setEditDiscordId(u.discordId ?? "");
     setEditRole(u.role);
     setNewPassword(null);
-    setConfirmingDelete(false);
+    setDeletingUser(null);
   };
 
   const closeEdit = () => {
@@ -90,14 +90,13 @@ export function UsersPage() {
     }
   };
 
-  const deleteUser = async () => {
-    if (!editingUser) return;
+  const deleteUser = async (user: UserListItem) => {
     const prevUsers = users;
-    const userId = editingUser.id;
-    setUsers((cur) => cur.filter((u) => u.id !== userId));
+    setUsers((cur) => cur.filter((u) => u.id !== user.id));
+    setDeletingUser(null);
     setEditingUser(null);
     try {
-      await api.delete(`/api/users/${userId}`);
+      await api.delete(`/api/users/${user.id}`);
       setToast({ variant: "success", title: "User deleted" });
     } catch (e) {
       setUsers(prevUsers);
@@ -214,22 +213,38 @@ export function UsersPage() {
                   Cancel
                 </button>
                 <div className="user-edit-danger-zone">
-                  {confirmingDelete ? (
-                    <div className="row" style={{ gap: 8 }}>
-                      <span className="muted">Delete this user permanently?</span>
-                      <button type="button" className="danger" onClick={deleteUser}>
-                        Confirm delete
-                      </button>
-                      <button type="button" className="secondary" onClick={() => setConfirmingDelete(false)}>
-                        Cancel
-                      </button>
-                    </div>
-                  ) : (
-                    <button type="button" className="danger" onClick={() => setConfirmingDelete(true)}>
-                      Delete user
-                    </button>
-                  )}
+                  <button type="button" className="danger" onClick={() => setDeletingUser(editingUser)}>
+                    Delete user
+                  </button>
                 </div>
+              </div>
+            </>
+          )}
+        </Modal>
+      )}
+
+      {deletingUser && (
+        <Modal
+          overlayClassName="comment-modal-overlay"
+          modalClassName="comment-modal confirm-modal"
+          onClose={() => setDeletingUser(null)}
+        >
+          {(requestClose) => (
+            <>
+              <button className="media-modal-close" onClick={requestClose} title="Close" type="button">
+                <X size={18} />
+              </button>
+              <h2>Delete {deletingUser.displayName}?</h2>
+              <p className="muted">
+                This permanently deletes their account, reviews, and watch history. This cannot be undone.
+              </p>
+              <div className="row rating-modal-actions" style={{ marginTop: 20 }}>
+                <button type="button" className="danger" onClick={() => deleteUser(deletingUser)}>
+                  Delete permanently
+                </button>
+                <button type="button" className="btn-secondary" onClick={requestClose}>
+                  Cancel
+                </button>
               </div>
             </>
           )}
